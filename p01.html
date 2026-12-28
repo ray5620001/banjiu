@@ -6,12 +6,38 @@
 <title>试写场 · 卷五 · 破戒 · 半旧</title>
 <meta name="description" content="一九四一年秋，滇黔交界。  雨停了两天，雾没散。  贺茂宗近蹲在木桩前。桩是新的，杉木削的，上头顶一块白漆木牌，牌上一个墨字：872。  他伸手把牌子上的泥抹掉">
 <style>
-:root {
+/* 纸色：米色纸（默认）· 月白 · 旧宣 · 墨夜 */
+:root,
+html[data-theme="paper"] {
   --ink: #2b2926;
   --paper: #f5f1e8;
   --dim: #7b7366;
   --line: #d9d0c0;
   --soft: #efe9dd;
+}
+
+html[data-theme="bai"] {
+  --ink: #2c2c29;
+  --paper: #f8f8f5;
+  --dim: #7c7a73;
+  --line: #dddcd5;
+  --soft: #efefeb;
+}
+
+html[data-theme="xuan"] {
+  --ink: #3a3226;
+  --paper: #efe6cf;
+  --dim: #7d7360;
+  --line: #d7c9ab;
+  --soft: #e7dcc2;
+}
+
+html[data-theme="ye"] {
+  --ink: #d9d3c6;
+  --paper: #1b1a17;
+  --dim: #8c8375;
+  --line: #3a372f;
+  --soft: #24221d;
 }
 
 * { box-sizing: border-box; }
@@ -32,6 +58,8 @@ header.site {
   padding: 30px 24px 0;
   font-size: 14px;
   letter-spacing: .34em;
+  display: flex;
+  align-items: center;
 }
 
 header.site a {
@@ -189,6 +217,33 @@ footer {
 
 footer .sig { letter-spacing: .08em; }
 
+/* 换纸色的小圆点 */
+header.site .papers {
+  display: inline-flex;
+  gap: .55em;
+  align-items: center;
+  margin-left: auto;
+  letter-spacing: 0;
+}
+
+header.site .papers button {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+  transition: box-shadow .15s;
+}
+
+header.site .papers button[data-set="paper"] { --swatch: #f5f1e8; }
+header.site .papers button[data-set="bai"] { --swatch: #f8f8f5; }
+header.site .papers button[data-set="xuan"] { --swatch: #efe6cf; }
+header.site .papers button[data-set="ye"] { --swatch: #1b1a17; }
+
+header.site .papers button[aria-pressed="true"] { box-shadow: 0 0 0 1.6px var(--ink); }
+
 code {
   font-family: Consolas, Menlo, monospace;
   font-size: .88em;
@@ -204,20 +259,24 @@ code {
   footer { padding: 24px 20px 44px; }
 }
 
+/* 没手动挑过纸色的人：跟随系统 */
 @media (prefers-color-scheme: dark) {
-  :root {
+  html:not([data-theme]) {
     --ink: #d9d3c6;
     --paper: #1b1a17;
     --dim: #8c8375;
     --line: #3a372f;
     --soft: #24221d;
   }
-  details.note .note-body { color: #b6ae9f; }
+  html:not([data-theme]) details.note .note-body { color: #b6ae9f; }
 }
+
+html[data-theme="ye"] details.note .note-body { color: #b6ae9f; }
 </style>
+<script>(function(){try{var t=localStorage.getItem("bj-theme");if(t){document.documentElement.dataset.theme=t}}catch(e){}})()</script>
 </head>
 <body>
-<header class="site"><a href="index.html">半旧</a><span>写字的地方</span></header>
+<header class="site"><a href="index.html">半旧</a><span>写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span></header>
 <main>
 <h1>试写场 · 卷五 · 破戒</h1>
 <p>一九四一年秋，滇黔交界。</p>
@@ -352,6 +411,32 @@ code {
 <p>所以他“摸不出艮”，不是字磨没了，也不是记错了。是脚下量的方位与盘上的刻度对不上：指头停在原来的地方，地已经不在了那儿。</p></div></details>
 <details class="note"><summary>艮</summary><div class="note-body"><p>八卦之一，方位在东北。</p>
 <p>形势派看地，先定方位，再谈形势。方位一错，“龙脉”“山环水抱”这些话就没有落点。他先算方位、再绕桩走圈量地，是这个次序——不是先看山像什么再倒推方位。</p></div></details></main>
-<footer><span>© 半旧 · 2026</span><span class="sig">写完了就放在这儿，看见的人自己拿走</span></footer>
+<footer>
+<span>&copy; 半旧 · 2026</span>
+<span class="sig">写完了就放在这儿，看见的人自己拿走</span>
+</footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  var btns = document.querySelectorAll(".papers button");
+  function current() { return root.dataset.theme || (mq.matches ? "ye" : "paper"); }
+  function mark() {
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-set") === current();
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].addEventListener("click", function () {
+      var t = this.getAttribute("data-set");
+      root.dataset.theme = t;
+      try { localStorage.setItem("bj-theme", t); } catch (e) {}
+      mark();
+    });
+  }
+  mark();
+})();
+</script>
 </body>
 </html>
