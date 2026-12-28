@@ -412,6 +412,91 @@ code {
 }
 
 html[data-theme="ye"] details.note .note-body { color: #b6ae9f; }
+
+/* 听书：念到哪段，哪段浅底、左边一道竖线 */
+main p.now {
+  background: rgba(146, 128, 92, .16);
+  box-shadow: inset 2px 0 0 rgba(146, 128, 92, .62);
+}
+
+html[data-theme="ye"] main p.now {
+  background: rgba(214, 203, 178, .1);
+  box-shadow: inset 2px 0 0 rgba(214, 203, 178, .45);
+}
+
+body.playing { padding-bottom: 44px; }
+
+.player {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 18px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-family: var(--font);
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+
+.player[hidden] { display: none; }
+
+.player .pt {
+  font-variant-numeric: tabular-nums;
+  min-width: 2.6em;
+  text-align: center;
+}
+
+.player .pbtn {
+  display: inline-flex;
+  align-items: center;
+  padding: .28em .4em;
+  color: var(--dim);
+  background: none;
+  border: 1px solid var(--dotline);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.player .pbtn:hover { color: var(--ink); border-color: var(--dim); }
+
+.player .pbtn svg { display: block; }
+
+.player .pbar {
+  position: relative;
+  flex: 1;
+  height: 16px;
+  cursor: pointer;
+}
+
+.player .pbar::before,
+.player .pbar i {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+}
+
+.player .pbar::before { background: var(--line); }
+
+.player .pbar i {
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@media (max-width: 640px) {
+  .player { padding: 8px 14px; gap: 9px; }
+}
 </style>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("bj-theme");if(t){d.dataset.theme=t}var f=localStorage.getItem("bj-font");if(f){d.dataset.font=f}var s=localStorage.getItem("bj-fs");if(s){d.style.setProperty("--fs",s+"px")}}catch(e){}})()</script>
 </head>
@@ -419,138 +504,140 @@ html[data-theme="ye"] details.note .note-body { color: #b6ae9f; }
 <header class="site"><a href="index.html">半旧</a><span>写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="设置"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.9v1.7M8 12.4v1.7M1.9 8h1.7M12.4 8h1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><div class="trow"><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div><div class="trow"><span class="tcap">音色</span><select id="vsel" aria-label="朗读音色"></select></div><div class="trow"><span class="tcap">语速</span><button type="button" data-rate="0.8" title="慢">0.8</button><button type="button" data-rate="0.95" title="偏慢">0.95</button><button type="button" data-rate="1.1" title="偏快">1.1</button><button type="button" data-rate="1.3" title="快">1.3</button></div></div></header>
 <main>
 <h1>试写场 · 卷五 · 破戒</h1>
-<p>一九四一年秋，滇黔交界。</p>
-<p>雨停了两天，雾没散。</p>
-<p>贺茂宗近蹲在木桩前。桩是新的，杉木削的，上头顶一块白漆木牌，牌上一个墨字：872。</p>
-<p>他伸手把牌子上的泥抹掉，抹了两下，又抹第三下。手指擦过那个"8"的时候，他停了一停。</p>
-<p>山风从背后过来，把雾推得歪了一下，又合上。</p>
-<p>他起身，绕着桩走了一圈。走得很慢，脚尖先落地，试地的软硬。走到第三圈，他停住，回头看了一眼来路。</p>
-<p>按他的算法，这里是艮位。可艮不该在这儿。</p>
-<p>炮火把这道脊削平了。原来连着东边高地的山梁，现在断成两截，中间是一片新翻的黄土——像被谁的指甲硬掐掉一块。他量过，从断口到桩子，三百四十步。他自己四〇年在满洲量过的一条旧路，是三百四十一步。两个数几乎一样，地形却不一样。</p>
-<p>他把皮包放在桩旁，打开。里面有一只黄铜小盘，一本脊背磨白的硬皮笔记。</p>
-<p>他没有立刻取盘。</p>
-<p>他先用日语低声说了一句什么，很轻，说完自己摇了头。然后改中文，问身后的人：</p>
-<p>"这地方，原来叫什么？"</p>
-<p>身后站着个四十来岁的男人，姓罗，本地的保长，左脸有一片麻。</p>
-<p>"叫八七二。"罗保长说。</p>
-<p>"八七二是标高。"</p>
-<p>"那我就知道八七二。"</p>
-<p>贺茂把笔记翻到"地名"那一栏。笔尖落下去，写了一个"8"，停住。</p>
-<p>他把笔提起来，又落下去，还是没写。</p>
-<p>"村里人呢？"</p>
-<p>"走光了。去年炸过一回，今年又炸。剩下能走的，都往西边去了。"</p>
-<p>"一个都不剩？"</p>
-<p>罗保长想了想。</p>
-<p>"坡上头还有一个。老太太，不肯走。"</p>
+<p data-p="1">一九四一年秋，滇黔交界。</p>
+<p data-p="2">雨停了两天，雾没散。</p>
+<p data-p="3">贺茂宗近蹲在木桩前。桩是新的，杉木削的，上头顶一块白漆木牌，牌上一个墨字：872。</p>
+<p data-p="4">他伸手把牌子上的泥抹掉，抹了两下，又抹第三下。手指擦过那个"8"的时候，他停了一停。</p>
+<p data-p="5">山风从背后过来，把雾推得歪了一下，又合上。</p>
+<p data-p="6">他起身，绕着桩走了一圈。走得很慢，脚尖先落地，试地的软硬。走到第三圈，他停住，回头看了一眼来路。</p>
+<p data-p="7">按他的算法，这里是艮位。可艮不该在这儿。</p>
+<p data-p="8">炮火把这道脊削平了。原来连着东边高地的山梁，现在断成两截，中间是一片新翻的黄土——像被谁的指甲硬掐掉一块。他量过，从断口到桩子，三百四十步。他自己四〇年在满洲量过的一条旧路，是三百四十一步。两个数几乎一样，地形却不一样。</p>
+<p data-p="9">他把皮包放在桩旁，打开。里面有一只黄铜小盘，一本脊背磨白的硬皮笔记。</p>
+<p data-p="10">他没有立刻取盘。</p>
+<p data-p="11">他先用日语低声说了一句什么，很轻，说完自己摇了头。然后改中文，问身后的人：</p>
+<p data-p="12">"这地方，原来叫什么？"</p>
+<p data-p="13">身后站着个四十来岁的男人，姓罗，本地的保长，左脸有一片麻。</p>
+<p data-p="14">"叫八七二。"罗保长说。</p>
+<p data-p="15">"八七二是标高。"</p>
+<p data-p="16">"那我就知道八七二。"</p>
+<p data-p="17">贺茂把笔记翻到"地名"那一栏。笔尖落下去，写了一个"8"，停住。</p>
+<p data-p="18">他把笔提起来，又落下去，还是没写。</p>
+<p data-p="19">"村里人呢？"</p>
+<p data-p="20">"走光了。去年炸过一回，今年又炸。剩下能走的，都往西边去了。"</p>
+<p data-p="21">"一个都不剩？"</p>
+<p data-p="22">罗保长想了想。</p>
+<p data-p="23">"坡上头还有一个。老太太，不肯走。"</p>
 <hr>
-<p>坡不高，走上去是一段塌了的院墙。墙里头一口灶，塌了半边，上面摆着三只碗，碗里积着雨水，水面上浮着两片叶子。</p>
-<p>老太太坐在灶边的小凳上，背对着坡口。头发全白，绾成很小的一个髻，一根黑木簪别着。靛蓝的褂子，肘上两块补丁，针脚很密。</p>
-<p>贺茂在她侧后方站了一会儿，没立刻开口。他把笔记合上塞回包里，空着手过去。</p>
-<p>他在她面前蹲下，让眼睛比她低一点。</p>
-<p>"老人家。"</p>
-<p>她抬眼看他。眼里没有惊，也没有怕。看了两秒，低下去。</p>
-<p>"这地方，从前叫什么？"他问。</p>
-<p>不答。</p>
-<p>"这座山，叫什么名字？"</p>
-<p>还是不答。</p>
-<p>他等。雾从檐下漫进来，把裤脚打湿一片。</p>
-<p>然后她开口了。</p>
-<p>不是说话，是念。像念经，又不像。声音很低，字与字之间没有停顿，一遍，一遍，又一遍：</p>
-<p>"老鹰嘴。老鹰嘴。老鹰嘴。"</p>
-<p>贺茂没有动。</p>
-<p>他听了三遍，才抬手，轻轻碰了一下她的袖口。</p>
-<p>"老人家，老鹰嘴，是这座山吗？"</p>
-<p>她不理他。只是念。</p>
-<p>他站起身，退开两步，回身问罗保长：</p>
-<p>"老鹰嘴，你听过没有？"</p>
-<p>罗保长摇头："没听过。我们这儿，山都叫坡、叫坳、叫冲。"</p>
-<p>"往东看。"贺茂抬手，"那块石头，探出去的。"</p>
-<p>罗保长顺着他的手看。雾薄了一层，果然有一块石头从山嘴边探出来，青灰色，尖头朝下，像半张开的嘴。</p>
-<p>"……像。"罗保长说，"是像个鹰嘴。"</p>
-<p>贺茂收回手。</p>
-<p>他站在原地，站了很久。久到罗保长以为他忘了自己在做什么。</p>
-<p>他确实在想别的事。</p>
-<p>七岁那年，师父教他的第一件事，不是结印，不是念祝词，是一句话：</p>
-<p><strong>名先于你。你只能借，不能给。</strong></p>
-<p>说这话时，师父用指尖敲了三下桌子。三下，不快不慢。</p>
-<p>从那以后，他做任何事之前都要先问名。问不到，他就退。退了三十年。</p>
-<p>他不是没遇见过无名之物。遇见过。一律不碰，绕开走。同行笑他迂，他不辩。因为他知道——<strong>一旦自己开口命名，他就不是在借，他是在给；给的人不是术士，是神。</strong></p>
-<p>他站在雾里，把这三十年想了一遍。</p>
-<p>然后他回到桩边，坐下，打开皮包，取出那只黄铜小盘。</p>
-<p>盘面刻着二十四山，字很小，被摩得很亮。他的手指在上面摸，摸到乾，摸到艮，摸到那一圈他一辈子没走错过的地方。</p>
-<p>现在他摸不出艮在哪里。</p>
-<p>不是因为地形改了。地形改了，可以重算。</p>
-<p>是因为这个地方<strong>没有名</strong>了。</p>
-<p>八七二不是名，是数。数是给纸看的，不是给地看的。地要有名字，才被叫；被叫，才应答；应答了，术才有落处。</p>
-<p>他抬头看雾。</p>
-<p>雾在动。不是被风推着横走的那种动，是从地底下往上冒的那种——一层一层，像有什么东西在土里呼气。</p>
-<p>"罗保长。"</p>
-<p>"在。"</p>
-<p>"这山嘴底下，从前埋过人没有？"</p>
-<p>罗保长愣了一下，嗓门低下去："埋过。老辈子说的。埋了多少，不知道。听说是逃荒的，也有说是兵。"</p>
-<p>"有碑吗？"</p>
-<p>"没有。那时候谁给立碑。"</p>
-<p>贺茂点了点头。</p>
-<p>他明白了。</p>
-<p>这个名字没有消失。它退化了。它从这个地方，退到一个人的嘴里；从那一个人的嘴里，退成一个只有她自己在念的音。地方还在，名字还在，中间那条线断了。</p>
-<p>他要做的不是找名字。名字找不到了。</p>
-<p>他要做的，是把名字按回去。</p>
+<p data-p="24">坡不高，走上去是一段塌了的院墙。墙里头一口灶，塌了半边，上面摆着三只碗，碗里积着雨水，水面上浮着两片叶子。</p>
+<p data-p="25">老太太坐在灶边的小凳上，背对着坡口。头发全白，绾成很小的一个髻，一根黑木簪别着。靛蓝的褂子，肘上两块补丁，针脚很密。</p>
+<p data-p="26">贺茂在她侧后方站了一会儿，没立刻开口。他把笔记合上塞回包里，空着手过去。</p>
+<p data-p="27">他在她面前蹲下，让眼睛比她低一点。</p>
+<p data-p="28">"老人家。"</p>
+<p data-p="29">她抬眼看他。眼里没有惊，也没有怕。看了两秒，低下去。</p>
+<p data-p="30">"这地方，从前叫什么？"他问。</p>
+<p data-p="31">不答。</p>
+<p data-p="32">"这座山，叫什么名字？"</p>
+<p data-p="33">还是不答。</p>
+<p data-p="34">他等。雾从檐下漫进来，把裤脚打湿一片。</p>
+<p data-p="35">然后她开口了。</p>
+<p data-p="36">不是说话，是念。像念经，又不像。声音很低，字与字之间没有停顿，一遍，一遍，又一遍：</p>
+<p data-p="37">"老鹰嘴。老鹰嘴。老鹰嘴。"</p>
+<p data-p="38">贺茂没有动。</p>
+<p data-p="39">他听了三遍，才抬手，轻轻碰了一下她的袖口。</p>
+<p data-p="40">"老人家，老鹰嘴，是这座山吗？"</p>
+<p data-p="41">她不理他。只是念。</p>
+<p data-p="42">他站起身，退开两步，回身问罗保长：</p>
+<p data-p="43">"老鹰嘴，你听过没有？"</p>
+<p data-p="44">罗保长摇头："没听过。我们这儿，山都叫坡、叫坳、叫冲。"</p>
+<p data-p="45">"往东看。"贺茂抬手，"那块石头，探出去的。"</p>
+<p data-p="46">罗保长顺着他的手看。雾薄了一层，果然有一块石头从山嘴边探出来，青灰色，尖头朝下，像半张开的嘴。</p>
+<p data-p="47">"……像。"罗保长说，"是像个鹰嘴。"</p>
+<p data-p="48">贺茂收回手。</p>
+<p data-p="49">他站在原地，站了很久。久到罗保长以为他忘了自己在做什么。</p>
+<p data-p="50">他确实在想别的事。</p>
+<p data-p="51">七岁那年，师父教他的第一件事，不是结印，不是念祝词，是一句话：</p>
+<p data-p="52"><strong>名先于你。你只能借，不能给。</strong></p>
+<p data-p="53">说这话时，师父用指尖敲了三下桌子。三下，不快不慢。</p>
+<p data-p="54">从那以后，他做任何事之前都要先问名。问不到，他就退。退了三十年。</p>
+<p data-p="55">他不是没遇见过无名之物。遇见过。一律不碰，绕开走。同行笑他迂，他不辩。因为他知道——<strong>一旦自己开口命名，他就不是在借，他是在给；给的人不是术士，是神。</strong></p>
+<p data-p="56">他站在雾里，把这三十年想了一遍。</p>
+<p data-p="57">然后他回到桩边，坐下，打开皮包，取出那只黄铜小盘。</p>
+<p data-p="58">盘面刻着二十四山，字很小，被摩得很亮。他的手指在上面摸，摸到乾，摸到艮，摸到那一圈他一辈子没走错过的地方。</p>
+<p data-p="59">现在他摸不出艮在哪里。</p>
+<p data-p="60">不是因为地形改了。地形改了，可以重算。</p>
+<p data-p="61">是因为这个地方<strong>没有名</strong>了。</p>
+<p data-p="62">八七二不是名，是数。数是给纸看的，不是给地看的。地要有名字，才被叫；被叫，才应答；应答了，术才有落处。</p>
+<p data-p="63">他抬头看雾。</p>
+<p data-p="64">雾在动。不是被风推着横走的那种动，是从地底下往上冒的那种——一层一层，像有什么东西在土里呼气。</p>
+<p data-p="65">"罗保长。"</p>
+<p data-p="66">"在。"</p>
+<p data-p="67">"这山嘴底下，从前埋过人没有？"</p>
+<p data-p="68">罗保长愣了一下，嗓门低下去："埋过。老辈子说的。埋了多少，不知道。听说是逃荒的，也有说是兵。"</p>
+<p data-p="69">"有碑吗？"</p>
+<p data-p="70">"没有。那时候谁给立碑。"</p>
+<p data-p="71">贺茂点了点头。</p>
+<p data-p="72">他明白了。</p>
+<p data-p="73">这个名字没有消失。它退化了。它从这个地方，退到一个人的嘴里；从那一个人的嘴里，退成一个只有她自己在念的音。地方还在，名字还在，中间那条线断了。</p>
+<p data-p="74">他要做的不是找名字。名字找不到了。</p>
+<p data-p="75">他要做的，是把名字按回去。</p>
 <hr>
-<p>他起身，走到老太太面前，第二次蹲下。</p>
-<p>"老人家。"</p>
-<p>她念："老鹰嘴。"</p>
-<p>"是这座山吗？"</p>
-<p>她念："老鹰嘴。"</p>
-<p>他把手伸出去，掌心向上，摊在她面前，不动。</p>
-<p>雾在他手背上凝成一层细水。</p>
-<p>过了很久——久到他以为不会有了——她抬起手，往东指了一下。</p>
-<p>那只手很轻，指尖抖着，指着那块探出去的石头。</p>
-<p>他把手收回来，合上，像接住了什么。</p>
+<p data-p="76">他起身，走到老太太面前，第二次蹲下。</p>
+<p data-p="77">"老人家。"</p>
+<p data-p="78">她念："老鹰嘴。"</p>
+<p data-p="79">"是这座山吗？"</p>
+<p data-p="80">她念："老鹰嘴。"</p>
+<p data-p="81">他把手伸出去，掌心向上，摊在她面前，不动。</p>
+<p data-p="82">雾在他手背上凝成一层细水。</p>
+<p data-p="83">过了很久——久到他以为不会有了——她抬起手，往东指了一下。</p>
+<p data-p="84">那只手很轻，指尖抖着，指着那块探出去的石头。</p>
+<p data-p="85">他把手收回来，合上，像接住了什么。</p>
 <hr>
-<p>他起身，对罗保长说：</p>
-<p>"请你退后三十步。不管听见什么，不要过来。"</p>
-<p>罗保长看看他，又看看老太太，退了。退到坡下，站住，回头看。</p>
-<p>贺茂从怀里取出一张白纸。不是符纸，就是普通的白纸，边上带着裁切的毛。</p>
-<p>他把纸铺在式盘上，从笔记夹层里抽出一支很短的铅笔。</p>
-<p>笔尖落在纸上，他停了一停。</p>
-<p>那一停很短。短到如果罗保长提着灯在跟前看，也未必看得出。</p>
-<p>然后他写。</p>
-<p>老。鹰。嘴。</p>
-<p>三个字，一笔一笔，写得很慢，像刻。</p>
-<p>写完，他把纸折起来，压在式盘底下。</p>
-<p>然后他开口念。</p>
-<p>念的是一段很老的祝词，声音不高，字音拖得很长。念到第二遍的中段，他停了一下。</p>
-<p>停的时候没有抬头。手按在式盘上，指节泛白。</p>
-<p>那一停，停了大约三个呼吸。</p>
-<p>然后他继续念完。</p>
-<p>念完最后一个音，他没有立刻动。</p>
-<p>雾开始退。</p>
-<p>不是一下子散开，是从最外一层开始，慢慢地、一层一层往山下退。退过那块鹰嘴石，退过断掉的山梁，退到坡下罗保长站的地方，绕开他，继续往下走。</p>
-<p>山顶露出来了。</p>
-<p>天是灰的。太阳没有出来。</p>
-<p>贺茂蹲下去，把式盘掀开，抽出那张纸。</p>
-<p>纸上的三个字，墨还没干透。</p>
-<p>他看着那三个字，看了很久。久到墨干了。</p>
-<p>然后他用中文说了一句话，声音很低，像说给自己听：</p>
-<p><strong>"我给它定了名。"</strong></p>
+<p data-p="86">他起身，对罗保长说：</p>
+<p data-p="87">"请你退后三十步。不管听见什么，不要过来。"</p>
+<p data-p="88">罗保长看看他，又看看老太太，退了。退到坡下，站住，回头看。</p>
+<p data-p="89">贺茂从怀里取出一张白纸。不是符纸，就是普通的白纸，边上带着裁切的毛。</p>
+<p data-p="90">他把纸铺在式盘上，从笔记夹层里抽出一支很短的铅笔。</p>
+<p data-p="91">笔尖落在纸上，他停了一停。</p>
+<p data-p="92">那一停很短。短到如果罗保长提着灯在跟前看，也未必看得出。</p>
+<p data-p="93">然后他写。</p>
+<p data-p="94">老。鹰。嘴。</p>
+<p data-p="95">三个字，一笔一笔，写得很慢，像刻。</p>
+<p data-p="96">写完，他把纸折起来，压在式盘底下。</p>
+<p data-p="97">然后他开口念。</p>
+<p data-p="98">念的是一段很老的祝词，声音不高，字音拖得很长。念到第二遍的中段，他停了一下。</p>
+<p data-p="99">停的时候没有抬头。手按在式盘上，指节泛白。</p>
+<p data-p="100">那一停，停了大约三个呼吸。</p>
+<p data-p="101">然后他继续念完。</p>
+<p data-p="102">念完最后一个音，他没有立刻动。</p>
+<p data-p="103">雾开始退。</p>
+<p data-p="104">不是一下子散开，是从最外一层开始，慢慢地、一层一层往山下退。退过那块鹰嘴石，退过断掉的山梁，退到坡下罗保长站的地方，绕开他，继续往下走。</p>
+<p data-p="105">山顶露出来了。</p>
+<p data-p="106">天是灰的。太阳没有出来。</p>
+<p data-p="107">贺茂蹲下去，把式盘掀开，抽出那张纸。</p>
+<p data-p="108">纸上的三个字，墨还没干透。</p>
+<p data-p="109">他看着那三个字，看了很久。久到墨干了。</p>
+<p data-p="110">然后他用中文说了一句话，声音很低，像说给自己听：</p>
+<p data-p="111"><strong>"我给它定了名。"</strong></p>
 <hr>
-<p>坡下，罗保长探着头问："先生，成了？"</p>
-<p>贺茂没有回答。</p>
-<p>他把那张纸折成四折，塞进笔记的夹层里，合上，扣好。</p>
-<p>站起来，拍了拍膝盖上的土。</p>
-<p>雾已经退到很远的地方。整个山嘴露在灰天底下，那块石头还探着，尖头朝下。</p>
-<p>他看了那块石头一眼。</p>
-<p>然后背起皮包，往坡下走。</p>
-<p>走到罗保长身边时，他停了一下：</p>
-<p>"明天，你带我去见那几个往西走的人。"</p>
-<p>"做啥？"</p>
-<p>"问他们，"他说，"还记不记得这个地方原来的名字。"</p>
+<p data-p="112">坡下，罗保长探着头问："先生，成了？"</p>
+<p data-p="113">贺茂没有回答。</p>
+<p data-p="114">他把那张纸折成四折，塞进笔记的夹层里，合上，扣好。</p>
+<p data-p="115">站起来，拍了拍膝盖上的土。</p>
+<p data-p="116">雾已经退到很远的地方。整个山嘴露在灰天底下，那块石头还探着，尖头朝下。</p>
+<p data-p="117">他看了那块石头一眼。</p>
+<p data-p="118">然后背起皮包，往坡下走。</p>
+<p data-p="119">走到罗保长身边时，他停了一下：</p>
+<p data-p="120">"明天，你带我去见那几个往西走的人。"</p>
+<p data-p="121">"做啥？"</p>
+<p data-p="122">"问他们，"他说，"还记不记得这个地方原来的名字。"</p>
 <hr>
 <details class="note"><summary>二十四山</summary><div class="note-body"><p>罗盘内圈排二十四个字：十二地支，八个天干，加乾、坤、艮、巽四个角，合称二十四山。周天三百六十度分给二十四个字，一山十五度。</p>
 <p>字刻得很小，用久了被手指磨亮。老地师不看字，用指腹一个一个数过去——数的是位，不是字。摸到乾、摸到艮，是闭着眼也知道自己在第几山。</p>
 <p>所以他“摸不出艮”，不是字磨没了，也不是记错了。是脚下量的方位与盘上的刻度对不上：指头停在原来的地方，地已经不在了那儿。</p></div></details>
 <details class="note"><summary>艮</summary><div class="note-body"><p>八卦之一，方位在东北。</p>
-<p>形势派看地，先定方位，再谈形势。方位一错，“龙脉”“山环水抱”这些话就没有落点。他先算方位、再绕桩走圈量地，是这个次序——不是先看山像什么再倒推方位。</p></div></details></main>
+<p>形势派看地，先定方位，再谈形势。方位一错，“龙脉”“山环水抱”这些话就没有落点。他先算方位、再绕桩走圈量地，是这个次序——不是先看山像什么再倒推方位。</p></div></details><audio class="bj" preload="metadata" src="audio/p01.mp3"></audio>
+<script type="application/json" id="bj-marks">{"total": 748.11, "marks": [{"p": 1, "t": 0.0}, {"p": 2, "t": 3.95}, {"p": 3, "t": 7.5}, {"p": 4, "t": 18.31}, {"p": 5, "t": 29.43}, {"p": 6, "t": 34.99}, {"p": 7, "t": 49.08}, {"p": 8, "t": 55.78}, {"p": 9, "t": 84.93}, {"p": 10, "t": 94.78}, {"p": 11, "t": 97.86}, {"p": 12, "t": 107.96}, {"p": 13, "t": 111.11}, {"p": 14, "t": 118.44}, {"p": 15, "t": 122.76}, {"p": 16, "t": 125.29}, {"p": 17, "t": 127.7}, {"p": 18, "t": 135.25}, {"p": 19, "t": 140.02}, {"p": 20, "t": 142.12}, {"p": 21, "t": 149.67}, {"p": 22, "t": 151.79}, {"p": 23, "t": 154.59}, {"p": 24, "t": 158.65}, {"p": 25, "t": 172.48}, {"p": 26, "t": 188.95}, {"p": 27, "t": 198.92}, {"p": 28, "t": 203.49}, {"p": 29, "t": 205.56}, {"p": 30, "t": 214.6}, {"p": 31, "t": 219.78}, {"p": 32, "t": 221.91}, {"p": 33, "t": 225.18}, {"p": 34, "t": 227.57}, {"p": 35, "t": 233.25}, {"p": 36, "t": 236.12}, {"p": 37, "t": 248.33}, {"p": 38, "t": 255.01}, {"p": 39, "t": 257.66}, {"p": 40, "t": 263.03}, {"p": 41, "t": 267.43}, {"p": 42, "t": 271.19}, {"p": 43, "t": 275.96}, {"p": 44, "t": 279.04}, {"p": 45, "t": 286.54}, {"p": 46, "t": 294.18}, {"p": 47, "t": 306.17}, {"p": 48, "t": 311.8}, {"p": 49, "t": 314.55}, {"p": 50, "t": 321.94}, {"p": 51, "t": 325.07}, {"p": 52, "t": 332.27}, {"p": 53, "t": 337.97}, {"p": 54, "t": 346.5}, {"p": 55, "t": 356.28}, {"p": 56, "t": 376.24}, {"p": 57, "t": 380.84}, {"p": 58, "t": 387.77}, {"p": 59, "t": 401.51}, {"p": 60, "t": 404.98}, {"p": 61, "t": 410.54}, {"p": 62, "t": 414.73}, {"p": 63, "t": 429.12}, {"p": 64, "t": 431.77}, {"p": 65, "t": 443.76}, {"p": 66, "t": 445.73}, {"p": 67, "t": 447.06}, {"p": 68, "t": 451.03}, {"p": 69, "t": 463.88}, {"p": 70, "t": 465.93}, {"p": 71, "t": 469.39}, {"p": 72, "t": 472.22}, {"p": 73, "t": 474.63}, {"p": 74, "t": 493.16}, {"p": 75, "t": 498.46}, {"p": 76, "t": 502.6}, {"p": 77, "t": 507.8}, {"p": 78, "t": 509.87}, {"p": 79, "t": 514.24}, {"p": 80, "t": 516.56}, {"p": 81, "t": 520.93}, {"p": 82, "t": 526.61}, {"p": 83, "t": 530.8}, {"p": 84, "t": 537.58}, {"p": 85, "t": 543.84}, {"p": 86, "t": 548.56}, {"p": 87, "t": 551.7}, {"p": 88, "t": 556.77}, {"p": 89, "t": 566.16}, {"p": 90, "t": 575.75}, {"p": 91, "t": 582.12}, {"p": 92, "t": 586.34}, {"p": 93, "t": 593.92}, {"p": 94, "t": 596.36}, {"p": 95, "t": 601.52}, {"p": 96, "t": 606.75}, {"p": 97, "t": 611.66}, {"p": 98, "t": 614.46}, {"p": 99, "t": 624.69}, {"p": 100, "t": 630.95}, {"p": 101, "t": 635.02}, {"p": 102, "t": 637.94}, {"p": 103, "t": 642.32}, {"p": 104, "t": 644.81}, {"p": 105, "t": 661.81}, {"p": 106, "t": 664.71}, {"p": 107, "t": 669.14}, {"p": 108, "t": 674.17}, {"p": 109, "t": 678.22}, {"p": 110, "t": 685.21}, {"p": 111, "t": 692.02}, {"p": 112, "t": 694.86}, {"p": 113, "t": 700.44}, {"p": 114, "t": 703.4}, {"p": 115, "t": 710.02}, {"p": 116, "t": 714.0}, {"p": 117, "t": 723.59}, {"p": 118, "t": 726.99}, {"p": 119, "t": 730.8}, {"p": 120, "t": 734.99}, {"p": 121, "t": 738.94}, {"p": 122, "t": 740.48}]}</script>
+</main>
 <footer>
 <span>&copy; 半旧 · 2026</span>
 <span class="sig">写完了就放在这儿，看见的人自己拿走</span>
@@ -712,12 +799,138 @@ html[data-theme="ye"] details.note .note-body { color: #b6ae9f; }
 (function () {
   var synth = window.speechSynthesis;
   var btn = document.getElementById("speak");
-  if (!synth || !btn) return;
+  if (!btn) return;
 
   var ICON_PAUSE = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M5 4h2.3v8H5zM8.7 4H11v8H8.7z" fill="currentColor"/></svg>';
   var ICON_SPEAK = btn.innerHTML;
 
   var BJ = window.BJ = window.BJ || { rate: 0.95, voice: "" };
+
+  /* 这一章有预生成的录音时，喇叭走录音；没有才退回浏览器自带的朗读 */
+  var audio = document.querySelector("audio.bj");
+  if (audio) {
+    var marks = [];
+    var tag = document.getElementById("bj-marks");
+    if (tag) { try { marks = JSON.parse(tag.textContent).marks || []; } catch (e) { marks = []; } }
+
+    var byP = {};
+    var ps = document.querySelectorAll("main p[data-p]");
+    for (var i = 0; i < ps.length; i++) byP[ps[i].getAttribute("data-p")] = ps[i];
+
+    var bar = document.createElement("div");
+    bar.className = "player";
+    bar.hidden = true;
+    bar.innerHTML =
+      '<button type="button" class="pbtn" aria-label="播放">' + ICON_SPEAK + "</button>" +
+      '<span class="pt" data-cur>0:00</span>' +
+      '<span class="pbar" aria-hidden="true"><i></i></span>' +
+      '<span class="pt" data-all>0:00</span>';
+    document.body.appendChild(bar);
+
+    var pbtn = bar.querySelector(".pbtn");
+    var pfill = bar.querySelector(".pbar i");
+    var pcur = bar.querySelector("[data-cur]");
+    var pall = bar.querySelector("[data-all]");
+    var ptrack = bar.querySelector(".pbar");
+
+    function mmss(t) {
+      t = Math.max(0, Math.floor(t || 0));
+      var m = Math.floor(t / 60), s = t - m * 60;
+      return m + ":" + (s < 10 ? "0" + s : "" + s);
+    }
+
+    function follow(el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < 70 || r.bottom > window.innerHeight - 90) {
+        try { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+        catch (e) { el.scrollIntoView(); }
+      }
+    }
+
+    var cur = null;
+    function setNow(p) {
+      if (cur === p) return;
+      if (cur && byP[cur]) byP[cur].classList.remove("now");
+      cur = p;
+      if (p && byP[p]) { byP[p].classList.add("now"); follow(byP[p]); }
+    }
+
+    function markAt(t) {
+      var lo = 0, hi = marks.length - 1, r = null;
+      while (lo <= hi) {
+        var mid = (lo + hi) >> 1;
+        if (marks[mid].t <= t) { r = marks[mid].p; lo = mid + 1; } else { hi = mid - 1; }
+      }
+      return r;
+    }
+
+    function paint() {
+      var d = audio.duration || 0;
+      pcur.textContent = mmss(audio.currentTime);
+      if (!d) return;
+      pall.textContent = mmss(d);
+      pfill.style.transform = "scaleX(" + (audio.currentTime / d) + ")";
+      setNow(markAt(audio.currentTime));
+    }
+
+    function isOn() { return !audio.paused && !audio.ended; }
+
+    function show(on) {
+      btn.innerHTML = on ? ICON_PAUSE : ICON_SPEAK;
+      btn.setAttribute("aria-label", on ? "暂停朗读" : "朗读正文");
+      pbtn.innerHTML = on ? ICON_PAUSE : ICON_SPEAK;
+      document.body.classList.toggle("playing", on);
+      bar.hidden = false;
+    }
+
+    function toggle() {
+      if (isOn()) { audio.pause(); return; }
+      var d = audio.duration;
+      if (audio.currentTime > 0 && d && audio.currentTime > d - 0.3) audio.currentTime = 0;
+      audio.playbackRate = BJ.rate || 1;
+      var pr = audio.play();
+      if (pr && pr.catch) pr.catch(function () { show(false); });
+    }
+
+    btn.addEventListener("click", toggle);
+    pbtn.addEventListener("click", toggle);
+    audio.addEventListener("timeupdate", paint);
+    audio.addEventListener("loadedmetadata", paint);
+    audio.addEventListener("play", function () { show(true); });
+    audio.addEventListener("pause", function () { show(false); });
+    audio.addEventListener("ended", function () { show(false); setNow(null); });
+
+    ptrack.addEventListener("click", function (ev) {
+      var d = audio.duration;
+      if (!d) return;
+      var r = ptrack.getBoundingClientRect();
+      var x = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      audio.currentTime = x * d;
+      paint();
+    });
+
+    var rbs = document.querySelectorAll("[data-rate]");
+    audio.playbackRate = BJ.rate || 1;
+    for (var q = 0; q < rbs.length; q++) {
+      rbs[q].addEventListener("click", function () {
+        audio.playbackRate = parseFloat(this.getAttribute("data-rate")) || 1;
+      });
+    }
+
+    var vs = document.getElementById("vsel");
+    if (vs && vs.closest) {
+      var vr = vs.closest(".trow");
+      if (vr) vr.hidden = true;
+    }
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && isOn()) audio.pause();
+    });
+
+    return;
+  }
+
+  if (!synth) return;
   var zh = null;
 
   function pick() {
