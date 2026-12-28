@@ -71,28 +71,124 @@ body {
 }
 
 header.site {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 10px 0 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .07);
+  font-size: 14px;
+  transform: translateY(-104%);
+  transition: transform .22s ease;
+}
+
+body.bar-open header.site { transform: none; }
+
+header.site .hrow {
   max-width: 34em;
   margin: 0 auto;
-  padding: 30px 24px 0;
-  font-size: 14px;
-  letter-spacing: .34em;
+  padding: 0 24px 8px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   row-gap: 8px;
-  position: relative;
+  letter-spacing: .34em;
 }
+
+/* 顶部那条感应区：鼠标移到上沿、手指点一下，调节栏就下来 */
+.hot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  z-index: 39;
+  cursor: pointer;
+}
+
+.hot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 40px;
+  height: 3px;
+  margin-left: -20px;
+  border-radius: 2px;
+  background: var(--line);
+  opacity: .75;
+}
+
+body.playing:not(.bar-open) .hot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: var(--pg, 0%);
+  background: rgba(146, 128, 92, .55);
+}
+
+html[data-theme="ye"] body.playing:not(.bar-open) .hot::before { background: rgba(214, 203, 178, .45); }
 
 header.site a {
   color: var(--ink);
   text-decoration: none;
 }
 
-header.site span {
+header.site .hrow span {
   color: var(--dim);
   margin-left: 1em;
   letter-spacing: .12em;
 }
+
+/* 上一章 / 下一章 */
+header.site .chnav {
+  display: inline-flex;
+  gap: .35em;
+  margin-left: 1em;
+  letter-spacing: 0;
+}
+
+header.site .chnav a {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--dim);
+  border: 1px solid var(--dotline);
+  border-radius: 3px;
+  padding: .28em .6em;
+  letter-spacing: 0;
+  transition: color .15s, border-color .15s;
+}
+
+header.site .chnav a:hover {
+  color: var(--ink);
+  border-color: var(--dim);
+}
+
+header.site .chnav a[aria-disabled="true"] {
+  opacity: .32;
+  pointer-events: none;
+  border-style: dashed;
+}
+
+/* 顶栏里的播放控制行 */
+header.site .hplay {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 0 24px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--dim);
+}
+
+header.site .hplay[hidden] { display: none; }
 
 main {
   max-width: 34em;
@@ -395,15 +491,16 @@ code {
 @media (max-width: 640px) {
   :root { --fs: 17px; }
   body { line-height: 1.95; }
-  header.site { padding-top: 22px; }
-  header.site .tpane { right: 20px; }
+  header.site { padding-top: 8px; }
+  header.site .tpane { right: 16px; }
   main { padding: 14px 20px 40px; }
   h1.lead { font-size: 1.6em; }
   footer { padding: 24px 20px 44px; }
 }
 
 @media (max-width: 520px) {
-  header.site > span:not([class]) { display: none; }
+  header.site .hrow .tag { display: none; }
+  header.site .hrow { letter-spacing: .12em; }
 }
 
 /* 没手动挑过纸色的人：跟随系统 */
@@ -431,35 +528,13 @@ html[data-theme="ye"] main p.now {
   box-shadow: inset 2px 0 0 rgba(214, 203, 178, .45);
 }
 
-body.playing { padding-bottom: 44px; }
-
-.player {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 9px 18px;
-  background: var(--paper);
-  border-top: 1px solid var(--line);
-  color: var(--dim);
-  font-family: var(--font);
-  font-size: 11px;
-  letter-spacing: .1em;
-}
-
-.player[hidden] { display: none; }
-
-.player .pt {
+.pctl .pt {
   font-variant-numeric: tabular-nums;
   min-width: 2.6em;
   text-align: center;
 }
 
-.player .pbtn {
+.pctl .pbtn {
   display: inline-flex;
   align-items: center;
   padding: .28em .4em;
@@ -470,11 +545,11 @@ body.playing { padding-bottom: 44px; }
   cursor: pointer;
 }
 
-.player .pbtn:hover { color: var(--ink); border-color: var(--dim); }
+.pctl .pbtn:hover { color: var(--ink); border-color: var(--dim); }
 
-.player .pbtn svg { display: block; }
+.pctl .pbtn svg { display: block; }
 
-.player .pbar {
+.pctl .pbar {
   position: relative;
   flex: 1;
   height: 18px;
@@ -482,8 +557,8 @@ body.playing { padding-bottom: 44px; }
   touch-action: none;
 }
 
-.player .pbar::before,
-.player .pbar i {
+.pctl .pbar::before,
+.pctl .pbar i {
   content: "";
   position: absolute;
   left: 0;
@@ -495,23 +570,23 @@ body.playing { padding-bottom: 44px; }
   transition: height .12s ease, margin-top .12s ease;
 }
 
-.player .pbar::before { background: var(--line); }
+.pctl .pbar::before { background: var(--line); }
 
-.player .pbar i {
+.pctl .pbar i {
   background: var(--ink);
   transform: scaleX(0);
   transform-origin: left center;
 }
 
-.player .pbar:hover::before,
-.player .pbar:hover i,
+.pctl .pbar:hover::before,
+.pctl .pbar:hover i,
 body.dragging .pbar::before,
 body.dragging .pbar i {
   height: 4px;
   margin-top: -2px;
 }
 
-.player .pdot {
+.pctl .pdot {
   position: absolute;
   top: 50%;
   left: 0;
@@ -525,7 +600,7 @@ body.dragging .pbar i {
   transition: width .12s ease, height .12s ease, margin .12s ease;
 }
 
-.player .pbar:hover .pdot,
+.pctl .pbar:hover .pdot,
 body.dragging .pdot {
   width: 14px;
   height: 14px;
@@ -570,14 +645,19 @@ body.dragging { user-select: none; }
 .listen button:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 
 @media (max-width: 640px) {
-  .player { padding: 8px 14px; gap: 9px; }
+  header.site .hplay { padding: 0 16px 9px; gap: 9px; }
+  .hot { height: 38px; }
   .listen { margin: 20px 0 4px; padding: 8px 12px; }
 }
 </style>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("bj-theme");if(t){d.dataset.theme=t}var f=localStorage.getItem("bj-font");if(f){d.dataset.font=f}var s=localStorage.getItem("bj-fs");if(s){d.style.setProperty("--fs",s+"px")}}catch(e){}})()</script>
 </head>
 <body>
-<header class="site"><a href="index.html">半旧</a><span>写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="设置"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.9v1.7M8 12.4v1.7M1.9 8h1.7M12.4 8h1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><div class="trow"><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div><div class="trow"><span class="tcap">语速</span><button type="button" data-rate="0.8" title="慢">0.8</button><button type="button" data-rate="0.95" title="偏慢">0.95</button><button type="button" data-rate="1.1" title="偏快">1.1</button><button type="button" data-rate="1.3" title="快">1.3</button></div></div></header>
+<div class="hot" id="hot" aria-hidden="true"></div>
+<header class="site">
+<div class="hrow"><a class="brand" href="index.html">半旧</a><span class="tag">写字的地方</span><span class="chnav"><a href="#" aria-disabled="true" title="这是第一章">‹ 上一章</a><a href="#" aria-disabled="true" title="后面还没写">下一章 ›</a></span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="设置"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.9v1.7M8 12.4v1.7M1.9 8h1.7M12.4 8h1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><div class="trow"><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div><div class="trow"><span class="tcap">语速</span><button type="button" data-rate="0.8" title="慢">0.8</button><button type="button" data-rate="0.95" title="偏慢">0.95</button><button type="button" data-rate="1.1" title="偏快">1.1</button><button type="button" data-rate="1.3" title="快">1.3</button></div></div></div>
+<div class="hplay pctl" id="hplay" hidden><span class="pt" data-cur>0:00</span><span class="pbar" role="slider" tabindex="0" aria-label="播放进度"><i></i><b class="pdot"></b></span><span class="pt" data-all>0:00</span></div>
+</header>
 <main>
 <h1>试写场 · 卷五 · 破戒</h1>
 <div class="listen" id="listen" hidden><span class="lcap" data-lcap>这一章配了朗读，要不要现在听？</span><button type="button" data-listen="yes">听</button><button type="button" data-listen="no">先自己看</button></div>
@@ -831,6 +911,47 @@ body.dragging { user-select: none; }
     });
   }
   markRate();
+
+  /* 顶栏：平时收起来；鼠标移到上沿、手指点上沿，调节栏就下来 */
+  var barEl = document.querySelector("header.site");
+  var hotEl = document.getElementById("hot");
+  var hideT = null;
+
+  function openBar() { document.body.classList.add("bar-open"); }
+  function closeBar() {
+    if (document.body.classList.contains("dragging")) return;
+    if (tpane && !tpane.hidden) return;
+    document.body.classList.remove("bar-open");
+  }
+  function keep() { clearTimeout(hideT); openBar(); }
+  function later(ms) { clearTimeout(hideT); hideT = setTimeout(closeBar, ms); }
+
+  if (hotEl) {
+    hotEl.addEventListener("mouseenter", keep);
+    hotEl.addEventListener("click", function () { keep(); later(4000); });
+  }
+  if (barEl) {
+    barEl.addEventListener("mouseenter", keep);
+    barEl.addEventListener("mouseleave", function () { later(1200); });
+    barEl.addEventListener("focusin", keep);
+  }
+  document.addEventListener("click", function (ev) {
+    if (!document.body.classList.contains("bar-open")) return;
+    if (barEl && barEl.contains(ev.target)) return;
+    if (hotEl && hotEl.contains(ev.target)) return;
+    if (tpane && !tpane.hidden) return;
+    closeBar();
+  }, true);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape") return;
+    if (!document.body.classList.contains("bar-open")) return;
+    if (tpane && !tpane.hidden) { closePane(); return; }
+    closeBar();
+  });
+  window.addEventListener("scroll", closeBar, { passive: true });
+
+  openBar();
+  later(2400);
 })();
 </script>
 <script>
@@ -855,17 +976,9 @@ body.dragging { user-select: none; }
     var ps = document.querySelectorAll("main p[data-p]");
     for (var i = 0; i < ps.length; i++) byP[ps[i].getAttribute("data-p")] = ps[i];
 
-    var bar = document.createElement("div");
-    bar.className = "player";
-    bar.hidden = true;
-    bar.innerHTML =
-      '<button type="button" class="pbtn" aria-label="播放">' + ICON_SPEAK + "</button>" +
-      '<span class="pt" data-cur>0:00</span>' +
-      '<span class="pbar" aria-hidden="true"><i></i><b class="pdot"></b></span>' +
-      '<span class="pt" data-all>0:00</span>';
-    document.body.appendChild(bar);
+    var bar = document.getElementById("hplay");
+    if (!bar) { if (btn.parentNode) btn.parentNode.removeChild(btn); return; }
 
-    var pbtn = bar.querySelector(".pbtn");
     var pfill = bar.querySelector(".pbar i");
     var pdot = bar.querySelector(".pdot");
     var pcur = bar.querySelector("[data-cur]");
@@ -912,6 +1025,7 @@ body.dragging { user-select: none; }
       pall.textContent = mmss(d);
       pfill.style.transform = "scaleX(" + k + ")";
       pdot.style.left = (k * 100) + "%";
+      try { document.documentElement.style.setProperty("--pg", (k * 100) + "%"); } catch (e) {}
       if (seen) setNow(markAt(audio.currentTime));
     }
 
@@ -920,7 +1034,6 @@ body.dragging { user-select: none; }
     function show(on) {
       btn.innerHTML = on ? ICON_PAUSE : ICON_SPEAK;
       btn.setAttribute("aria-label", on ? "暂停朗读" : "朗读正文");
-      pbtn.innerHTML = on ? ICON_PAUSE : ICON_SPEAK;
       document.body.classList.toggle("playing", on);
       bar.hidden = false;
     }
@@ -935,9 +1048,8 @@ body.dragging { user-select: none; }
     }
 
     btn.addEventListener("click", toggle);
-    pbtn.addEventListener("click", toggle);
     audio.addEventListener("timeupdate", paint);
-    audio.addEventListener("loadedmetadata", paint);
+    audio.addEventListener("loadedmetadata", function () { paint(); bar.hidden = false; });
     audio.addEventListener("play", function () { seen = true; show(true); });
     audio.addEventListener("pause", function () { if (!dragging) show(false); });
     audio.addEventListener("ended", function () { show(false); setNow(null); });
@@ -979,6 +1091,20 @@ body.dragging { user-select: none; }
 
     ptrack.addEventListener("pointerup", endDrag);
     ptrack.addEventListener("pointercancel", endDrag);
+
+    ptrack.addEventListener("keydown", function (ev) {
+      var d = audio.duration;
+      if (!d) return;
+      if (ev.key === "ArrowLeft") {
+        audio.currentTime = Math.max(0, audio.currentTime - 5);
+      } else if (ev.key === "ArrowRight") {
+        audio.currentTime = Math.min(d, audio.currentTime + 5);
+      } else {
+        return;
+      }
+      ev.preventDefault();
+      paint();
+    });
 
     var ask = document.getElementById("listen");
     if (ask) {
