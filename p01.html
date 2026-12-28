@@ -58,7 +58,10 @@ html[data-font="fang"] {
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 84px;
+}
 
 body {
   margin: 0;
@@ -195,7 +198,10 @@ main {
   max-width: 34em;
   margin: 0 auto;
   padding: 20px 24px 56px;
+  transition: padding-top .22s ease;
 }
+
+body.bar-push main { padding-top: var(--hdr, 74px); }
 
 h1 {
   font-size: 1.3em;
@@ -918,11 +924,25 @@ body.dragging { user-select: none; }
   var hotEl = document.getElementById("hot");
   var hideT = null;
 
-  function openBar() { document.body.classList.add("bar-open"); }
+  function topPush() {
+    /* 停在页面顶上时，栏下来就把正文让开，别盖住标题；读到中间就直接浮在上面 */
+    var off = window.scrollY < 80;
+    if (off && barEl) {
+      var h = Math.round(barEl.getBoundingClientRect().height) + 8;
+      document.documentElement.style.setProperty("--hdr", h + "px");
+    }
+    document.body.classList.toggle("bar-push", off);
+  }
+
+  function openBar() {
+    document.body.classList.add("bar-open");
+    topPush();
+  }
   function closeBar() {
     if (document.body.classList.contains("dragging")) return;
     if (tpane && !tpane.hidden) return;
     document.body.classList.remove("bar-open");
+    document.body.classList.remove("bar-push");
   }
   function keep() { clearTimeout(hideT); openBar(); }
   function later(ms) { clearTimeout(hideT); hideT = setTimeout(closeBar, ms); }
