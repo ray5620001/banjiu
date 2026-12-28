@@ -544,7 +544,7 @@ body.playing { padding-bottom: 44px; }
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("bj-theme");if(t){d.dataset.theme=t}var f=localStorage.getItem("bj-font");if(f){d.dataset.font=f}var s=localStorage.getItem("bj-fs");if(s){d.style.setProperty("--fs",s+"px")}}catch(e){}})()</script>
 </head>
 <body>
-<header class="site"><a href="index.html">半旧</a><span>写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="设置"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.9v1.7M8 12.4v1.7M1.9 8h1.7M12.4 8h1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><div class="trow"><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div><div class="trow"><span class="tcap">音色</span><select id="vsel" aria-label="朗读音色"></select></div><div class="trow"><span class="tcap">语速</span><button type="button" data-rate="0.8" title="慢">0.8</button><button type="button" data-rate="0.95" title="偏慢">0.95</button><button type="button" data-rate="1.1" title="偏快">1.1</button><button type="button" data-rate="1.3" title="快">1.3</button></div></div></header>
+<header class="site"><a href="index.html">半旧</a><span>写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="设置"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.9v1.7M8 12.4v1.7M1.9 8h1.7M12.4 8h1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><div class="trow"><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div><div class="trow"><span class="tcap">语速</span><button type="button" data-rate="0.8" title="慢">0.8</button><button type="button" data-rate="0.95" title="偏慢">0.95</button><button type="button" data-rate="1.1" title="偏快">1.1</button><button type="button" data-rate="1.3" title="快">1.3</button></div></div></header>
 <main>
 <h1>试写场 · 卷五 · 破戒</h1>
 <div class="listen" id="listen" hidden><span class="lcap" data-lcap>这一章配了朗读，要不要现在听？</span><button type="button" data-listen="yes">听</button><button type="button" data-listen="no">先自己看</button></div>
@@ -781,7 +781,6 @@ body.playing { padding-bottom: 44px; }
     if (vv) BJ.voice = vv;
   } catch (e) {}
 
-  var vsel = document.getElementById("vsel");
   var rbtns = document.querySelectorAll("[data-rate]");
 
   function markRate() {
@@ -789,44 +788,6 @@ body.playing { padding-bottom: 44px; }
       var v = parseFloat(rbtns[i].getAttribute("data-rate"));
       rbtns[i].setAttribute("aria-pressed", Math.abs(v - BJ.rate) < 0.001 ? "true" : "false");
     }
-  }
-
-  function niceName(n) {
-    return n.replace(/\s*-\s*Chinese.*$/i, "").replace(/\s*\(.*$/, "").replace(/"/g, "");
-  }
-
-  function fillVoices() {
-    if (!vsel || !window.speechSynthesis) return;
-    var vs = speechSynthesis.getVoices() || [];
-    var c = vs.filter(function (v) { return /^zh/i.test(v.lang); });
-    if (!c.length) return;
-    var want = BJ.voice, html = "";
-    if (!want) {
-      for (var i = 0; i < c.length; i++) {
-        if (/yunxi|云希|xiaoxiao|晓晓|tingting|婷婷|google/i.test(c[i].name)) { want = c[i].name; break; }
-      }
-    }
-    if (!want) want = c[0].name;
-    for (var j = 0; j < c.length; j++) {
-      var val = c[j].name.replace(/"/g, "");
-      html += '<option value="' + val + '">' + niceName(val) + "</option>";
-    }
-    vsel.innerHTML = html;
-    vsel.value = want;
-    BJ.voice = want;
-    try { localStorage.setItem("bj-voice", want); } catch (e) {}
-  }
-
-  if (vsel) {
-    fillVoices();
-    vsel.addEventListener("change", function () {
-      BJ.voice = vsel.value;
-      try { localStorage.setItem("bj-voice", vsel.value); } catch (e) {}
-      try { document.dispatchEvent(new CustomEvent("bj-voice-changed")); } catch (e) {}
-    });
-  }
-  if (window.speechSynthesis) {
-    try { speechSynthesis.addEventListener("voiceschanged", fillVoices); } catch (e) {}
   }
 
   for (var q = 0; q < rbtns.length; q++) {
@@ -841,19 +802,19 @@ body.playing { padding-bottom: 44px; }
 </script>
 <script>
 (function () {
-  var synth = window.speechSynthesis;
   var btn = document.getElementById("speak");
   if (!btn) return;
 
   var ICON_PAUSE = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M5 4h2.3v8H5zM8.7 4H11v8H8.7z" fill="currentColor"/></svg>';
   var ICON_SPEAK = btn.innerHTML;
 
-  var BJ = window.BJ = window.BJ || { rate: 0.95, voice: "" };
+  var BJ = window.BJ = window.BJ || { rate: 0.95 };
 
-  /* 这一章有预生成的录音时，喇叭走录音；没有才退回浏览器自带的朗读 */
+  /* 喇叭只放这一章预生成的录音；没有录音的章就不摆喇叭 */
   var audio = document.querySelector("audio.bj");
-  if (audio) {
-    var marks = [];
+  if (!audio) { if (btn.parentNode) btn.parentNode.removeChild(btn); return; }
+
+  var marks = [];
     var tag = document.getElementById("bj-marks");
     if (tag) { try { marks = JSON.parse(tag.textContent).marks || []; } catch (e) { marks = []; } }
 
@@ -986,149 +947,12 @@ body.playing { padding-bottom: 44px; }
       });
     }
 
-    var vs = document.getElementById("vsel");
-    if (vs && vs.closest) {
-      var vr = vs.closest(".trow");
-      if (vr) vr.hidden = true;
-    }
-
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape" && isOn()) audio.pause();
     });
 
     return;
-  }
 
-  if (!synth) return;
-  var zh = null;
-
-  function pick() {
-    var vs = synth.getVoices() || [];
-    var c = vs.filter(function (v) { return /^zh/i.test(v.lang); });
-    zh = null;
-    if (BJ.voice) {
-      for (var i = 0; i < c.length; i++) { if (c[i].name === BJ.voice) { zh = c[i]; break; } }
-    }
-    if (!zh) {
-      for (i = 0; i < c.length; i++) {
-        if (/yunxi|云希|xiaoxiao|晓晓|tingting|婷婷|google/i.test(c[i].name)) { zh = c[i]; break; }
-      }
-    }
-    if (!zh) zh = c[0] || null;
-  }
-  pick();
-  try { synth.addEventListener("voiceschanged", pick); } catch (e) {}
-  document.addEventListener("bj-voice-changed", pick);
-
-  var blocks = [];
-  var list = document.querySelectorAll("main p");
-  for (var i = 0; i < list.length; i++) {
-    var el = list[i];
-    if (el.closest("details")) continue;
-    var chars = [], text = "";
-    (function walk(node) {
-      for (var c = node.firstChild; c; c = c.nextSibling) {
-        if (c.nodeType === 3) {
-          var t = c.nodeValue;
-          for (var k = 0; k < t.length; k++) { chars.push([c, k]); }
-          text += t;
-        } else if (c.nodeType === 1 && c.nodeName !== "DETAILS") {
-          walk(c);
-        }
-      }
-    })(el);
-    if (text.trim()) blocks.push({ el: el, text: text, chars: chars });
-  }
-
-  var plans = [];
-  var re = /[^。！？!?…；;]+[。！？!?…；;]+[”’」』"']*|[^。！？!?…；;]+$/g;
-  for (var b = 0; b < blocks.length; b++) {
-    var blk = blocks[b], m;
-    re.lastIndex = 0;
-    while ((m = re.exec(blk.text))) {
-      var a = m.index, z = a + m[0].length;
-      if (m[0].trim()) plans.push({ text: m[0].trim(), el: blk.el, chars: blk.chars, a: a, b: z });
-      if (!m[0].length) re.lastIndex++;
-    }
-  }
-  if (!plans.length) return;
-
-  var mode = "idle", dead = false;
-
-  function paint(p) {
-    if (!window.CSS || !CSS.highlights || !window.Highlight) return;
-    try {
-      var st = p.chars[p.a], en = p.chars[p.b - 1];
-      var r = document.createRange();
-      r.setStart(st[0], st[1]);
-      r.setEnd(en[0], en[1] + 1);
-      CSS.highlights.set("bj-read", new Highlight(r));
-    } catch (e) {}
-  }
-
-  function unpaint() {
-    if (window.CSS && CSS.highlights) CSS.highlights.delete("bj-read");
-  }
-
-  function follow(el) {
-    var r = el.getBoundingClientRect();
-    if (r.top < 90 || r.bottom > window.innerHeight - 110) {
-      try { el.scrollIntoView({ block: "center" }); }
-      catch (e) { el.scrollIntoView(); }
-    }
-  }
-
-  function say(k) {
-    if (dead) return;
-    if (k >= plans.length) { stop(); return; }
-    var p = plans[k];
-    follow(p.el);
-    paint(p);
-    var u = new SpeechSynthesisUtterance(p.text);
-    u.lang = "zh-CN";
-    u.rate = BJ.rate || 0.95;
-    if (zh) u.voice = zh;
-    u.onend = function () { if (!dead) say(k + 1); };
-    u.onerror = function (ev) {
-      if (dead) return;
-      if (ev && ev.error === "not-allowed") { stop(); return; }
-      say(k + 1);
-    };
-    synth.speak(u);
-  }
-
-  function stop() {
-    dead = true;
-    mode = "idle";
-    try { synth.cancel(); } catch (e) {}
-    unpaint();
-    btn.innerHTML = ICON_SPEAK;
-    btn.setAttribute("aria-label", "朗读正文");
-  }
-
-  btn.addEventListener("click", function () {
-    if (mode === "idle") {
-      dead = false;
-      mode = "playing";
-      btn.innerHTML = ICON_PAUSE;
-      btn.setAttribute("aria-label", "暂停朗读");
-      say(0);
-    } else if (mode === "playing") {
-      mode = "paused";
-      btn.innerHTML = ICON_SPEAK;
-      btn.setAttribute("aria-label", "继续朗读");
-      try { synth.pause(); } catch (e) {}
-    } else {
-      mode = "playing";
-      btn.innerHTML = ICON_PAUSE;
-      btn.setAttribute("aria-label", "暂停朗读");
-      try { synth.resume(); } catch (e) {}
-    }
-  });
-
-  document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape" && mode !== "idle") stop();
-  });
 })();
 </script>
 </body>
