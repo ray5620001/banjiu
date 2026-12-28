@@ -949,6 +949,9 @@ body.dragging { user-select: none; }
 
   if (hotEl) {
     hotEl.addEventListener("mouseenter", keep);
+    hotEl.addEventListener("mouseleave", function () {
+      if (!hideT) later(900);
+    });
     hotEl.addEventListener("click", function () { keep(); later(4000); });
   }
   if (barEl) {
