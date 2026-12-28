@@ -14,6 +14,7 @@ html[data-theme="paper"] {
   --dim: #7b7366;
   --line: #d9d0c0;
   --soft: #efe9dd;
+  --dotline: rgba(43, 41, 38, .3);
 }
 
 html[data-theme="bai"] {
@@ -38,6 +39,7 @@ html[data-theme="ye"] {
   --dim: #8c8375;
   --line: #3a372f;
   --soft: #24221d;
+  --dotline: rgba(217, 211, 198, .38);
 }
 
 * { box-sizing: border-box; }
@@ -230,7 +232,7 @@ header.site .papers button {
   width: 13px;
   height: 13px;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--dotline);
   border-radius: 50%;
   background: var(--swatch);
   cursor: pointer;
