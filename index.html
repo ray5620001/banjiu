@@ -15,6 +15,8 @@ html[data-theme="paper"] {
   --line: #d9d0c0;
   --soft: #efe9dd;
   --dotline: rgba(43, 41, 38, .3);
+  --font: "Songti SC", "Songti TC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+  --fs: 18px;
 }
 
 html[data-theme="bai"] {
@@ -42,6 +44,18 @@ html[data-theme="ye"] {
   --dotline: rgba(217, 211, 198, .38);
 }
 
+html[data-font="kai"] {
+  --font: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Noto Serif CJK SC", serif;
+}
+
+html[data-font="hei"] {
+  --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Helvetica Neue", sans-serif;
+}
+
+html[data-font="fang"] {
+  --font: "FangSong", "STFangsong", "仿宋", "Songti SC", serif;
+}
+
 * { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -50,7 +64,9 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 18px/2 "Songti SC", "Songti TC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+  font-family: var(--font);
+  font-size: var(--fs);
+  line-height: 2;
   letter-spacing: .02em;
 }
 
@@ -62,6 +78,9 @@ header.site {
   letter-spacing: .34em;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  position: relative;
 }
 
 header.site a {
@@ -246,6 +265,87 @@ header.site .papers button[data-set="ye"] { --swatch: #1b1a17; }
 
 header.site .papers button[aria-pressed="true"] { box-shadow: 0 0 0 1.6px var(--ink); }
 
+/* 字体与字号 */
+header.site .type {
+  display: inline-flex;
+  align-items: center;
+  gap: .28em;
+  margin-left: .9em;
+  letter-spacing: 0;
+}
+
+header.site #tbtn { margin-right: .32em; }
+
+header.site .tb,
+header.site .tpane button {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--dim);
+  background: none;
+  border: 1px solid var(--dotline);
+  border-radius: 3px;
+  padding: .28em .55em;
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+}
+
+header.site .tb:hover,
+header.site .tpane button:hover {
+  color: var(--ink);
+  border-color: var(--dim);
+}
+
+header.site .tb:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+header.site .tb[aria-expanded="true"] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+header.site .tpane {
+  position: absolute;
+  right: 24px;
+  top: calc(100% + 10px);
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+  letter-spacing: 0;
+  z-index: 30;
+}
+
+header.site .tpane[hidden] { display: none; }
+
+header.site .tcap {
+  color: var(--dim);
+  margin-right: .4em;
+}
+
+header.site .tpane button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+header.site .tpane button {
+  min-width: 2.2em;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+header.site .tpane button[data-font="song"] { font-family: "Songti SC", SimSun, serif; }
+header.site .tpane button[data-font="kai"] { font-family: "Kaiti SC", "KaiTi", "楷体", serif; }
+header.site .tpane button[data-font="hei"] { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+header.site .tpane button[data-font="fang"] { font-family: "FangSong", "STFangsong", "仿宋", serif; }
+
 code {
   font-family: Consolas, Menlo, monospace;
   font-size: .88em;
@@ -254,11 +354,17 @@ code {
 }
 
 @media (max-width: 640px) {
-  body { font-size: 17px; line-height: 1.95; }
+  :root { --fs: 17px; }
+  body { line-height: 1.95; }
   header.site { padding-top: 22px; }
+  header.site .tpane { right: 20px; }
   main { padding: 14px 20px 40px; }
   h1.lead { font-size: 1.6em; }
   footer { padding: 24px 20px 44px; }
+}
+
+@media (max-width: 520px) {
+  header.site > span:not([class]) { display: none; }
 }
 
 /* 没手动挑过纸色的人：跟随系统 */
@@ -275,10 +381,10 @@ code {
 
 html[data-theme="ye"] details.note .note-body { color: #b6ae9f; }
 </style>
-<script>(function(){try{var t=localStorage.getItem("bj-theme");if(t){document.documentElement.dataset.theme=t}}catch(e){}})()</script>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("bj-theme");if(t){d.dataset.theme=t}var f=localStorage.getItem("bj-font");if(f){d.dataset.font=f}var s=localStorage.getItem("bj-fs");if(s){d.style.setProperty("--fs",s+"px")}}catch(e){}})()</script>
 </head>
 <body>
-<header class="site"><a href="index.html">半旧</a><span>写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span></header>
+<header class="site"><a href="index.html">半旧</a><span>写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="换字体">字</button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div></header>
 <main>
 <h1 class="lead">半旧</h1>
 <p class="lead-sub">民国，风水，一桩一桩的坟。写完了再放上来。</p>
@@ -311,6 +417,70 @@ html[data-theme="ye"] details.note .note-body { color: #b6ae9f; }
     });
   }
   mark();
+
+  var tbtn = document.getElementById("tbtn");
+  var tpane = document.getElementById("tpane");
+  var fbtns = tpane ? tpane.querySelectorAll("[data-font]") : [];
+
+  function markFont() {
+    var f = root.dataset.font || "song";
+    for (var i = 0; i < fbtns.length; i++) {
+      fbtns[i].setAttribute("aria-pressed", fbtns[i].getAttribute("data-font") === f ? "true" : "false");
+    }
+  }
+
+  function closePane() {
+    if (!tpane || tpane.hidden) return;
+    tpane.hidden = true;
+    tbtn.setAttribute("aria-expanded", "false");
+  }
+
+  if (tbtn && tpane) {
+    tbtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var open = tpane.hidden;
+      tpane.hidden = !open;
+      tbtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    tpane.addEventListener("click", function (ev) { ev.stopPropagation(); });
+    document.addEventListener("click", closePane);
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closePane(); });
+  }
+
+  for (var k = 0; k < fbtns.length; k++) {
+    fbtns[k].addEventListener("click", function () {
+      var f = this.getAttribute("data-font");
+      root.dataset.font = f;
+      try { localStorage.setItem("bj-font", f); } catch (e) {}
+      markFont();
+    });
+  }
+  markFont();
+
+  var FS_MIN = 15, FS_MAX = 22;
+  var fs = Math.round(parseFloat(getComputedStyle(document.body).fontSize)) || 18;
+  var steps = document.querySelectorAll("[data-step]");
+
+  function syncFs() {
+    for (var i = 0; i < steps.length; i++) {
+      var d = parseInt(steps[i].getAttribute("data-step"), 10);
+      steps[i].disabled = (d < 0 && fs <= FS_MIN) || (d > 0 && fs >= FS_MAX);
+    }
+  }
+
+  function setFs(v) {
+    fs = Math.min(FS_MAX, Math.max(FS_MIN, v));
+    root.style.setProperty("--fs", fs + "px");
+    try { localStorage.setItem("bj-fs", String(fs)); } catch (e) {}
+    syncFs();
+  }
+
+  for (var n = 0; n < steps.length; n++) {
+    steps[n].addEventListener("click", function () {
+      setFs(fs + parseInt(this.getAttribute("data-step"), 10));
+    });
+  }
+  syncFs();
 })();
 </script>
 </body>
