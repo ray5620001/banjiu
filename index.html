@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>半旧</title>
+<meta name="description" content="半旧写字的地方">
+<style>
+:root {
+  --ink: #2b2926;
+  --paper: #f5f1e8;
+  --dim: #7b7366;
+  --line: #d9d0c0;
+  --soft: #efe9dd;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/2 "Songti SC", "Songti TC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+  letter-spacing: .02em;
+}
+
+header.site {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 30px 24px 0;
+  font-size: 14px;
+  letter-spacing: .34em;
+}
+
+header.site a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+header.site span {
+  color: var(--dim);
+  margin-left: 1em;
+  letter-spacing: .12em;
+}
+
+main {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 20px 24px 56px;
+}
+
+h1 {
+  font-size: 1.3em;
+  font-weight: 400;
+  line-height: 1.7;
+  margin: 1.3em 0 1em;
+  letter-spacing: .05em;
+}
+
+h1.lead {
+  font-size: 1.9em;
+  letter-spacing: .28em;
+  margin: 1.6em 0 .4em;
+}
+
+.lead-sub {
+  color: var(--dim);
+  font-size: .92em;
+  letter-spacing: .04em;
+  margin-bottom: 2.4em;
+}
+
+h2, h3, h4 {
+  font-weight: 400;
+  margin: 2em 0 .8em;
+  letter-spacing: .04em;
+}
+
+h2 { font-size: 1.1em; }
+
+p { margin: 0 0 1.15em; }
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--line);
+  margin: 2.4em 0;
+}
+
+blockquote {
+  margin: 1.5em 0;
+  padding-left: 1.1em;
+  border-left: 2px solid var(--line);
+  color: var(--dim);
+  font-size: .95em;
+}
+
+blockquote p { margin-bottom: .5em; }
+
+a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+a:hover { border-bottom-color: var(--ink); }
+
+/* 折叠的考据旁注 */
+details.note {
+  margin: .5em 0 1.6em;
+  padding: .1em 0 .1em 1.1em;
+  border-left: 2px solid var(--line);
+}
+
+details.note summary {
+  cursor: pointer;
+  list-style: none;
+  color: var(--dim);
+  font-size: .84em;
+  letter-spacing: .08em;
+  line-height: 1.9;
+  transition: color .2s;
+}
+
+details.note summary::-webkit-details-marker { display: none; }
+
+details.note summary:hover { color: var(--ink); }
+
+details.note summary::before {
+  content: "＋ ";
+  font-size: .9em;
+}
+
+details[open].note summary::before { content: "－ "; }
+
+details.note .note-body {
+  margin-top: .5em;
+  color: #48433b;
+  font-size: .92em;
+  line-height: 1.95;
+}
+
+details.note .note-body p { margin-bottom: .9em; }
+
+details.note .note-body p:last-child { margin-bottom: 0; }
+
+/* 目录 */
+ul.toc {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.6em;
+}
+
+ul.toc li {
+  border-top: 1px solid var(--line);
+  padding: .95em 0;
+  letter-spacing: .04em;
+}
+
+ul.toc li:last-child { border-bottom: 1px solid var(--line); }
+
+ul.toc a { border: 0; font-size: 1.06em; }
+
+ul.toc a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .34em;
+}
+
+li.empty { color: var(--dim); border: 0; }
+
+.memo {
+  color: var(--dim);
+  font-size: .88em;
+  letter-spacing: .05em;
+}
+
+footer {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 30px 24px 60px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 12px;
+  letter-spacing: .14em;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  flex-wrap: wrap;
+}
+
+footer .sig { letter-spacing: .08em; }
+
+code {
+  font-family: Consolas, Menlo, monospace;
+  font-size: .88em;
+  background: var(--soft);
+  padding: .1em .35em;
+}
+
+@media (max-width: 640px) {
+  body { font-size: 17px; line-height: 1.95; }
+  header.site { padding-top: 22px; }
+  main { padding: 14px 20px 40px; }
+  h1.lead { font-size: 1.6em; }
+  footer { padding: 24px 20px 44px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #d9d3c6;
+    --paper: #1b1a17;
+    --dim: #8c8375;
+    --line: #3a372f;
+    --soft: #24221d;
+  }
+  details.note .note-body { color: #b6ae9f; }
+}
+</style>
+</head>
+<body>
+<header class="site"><a href="index.html">半旧</a><span>写字的地方</span></header>
+<main>
+<h1 class="lead">半旧</h1>
+<p class="lead-sub">民国，风水，一桩一桩的坟。写完了再放上来。</p>
+<ul class="toc">
+<li><a href="p01.html">试写场 · 卷五 · 破戒</a></li>
+</ul>
+<p class="memo">目前只放了一个试写场，先看看文风。往后写完，慢慢放上来。</p></main>
+<footer><span>© 半旧 · 2026</span><span class="sig">写完了就放在这儿，看见的人自己拿走</span></footer>
+</body>
+</html>

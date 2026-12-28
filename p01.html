@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>试写场 · 卷五 · 破戒 · 半旧</title>
+<meta name="description" content=" 非正式编号：本场不占 ch 编号，待并入卷五某章。  视角：副线升格（贴贺茂宗近，完整内心）。属 写作公约 副线规则的「不可逆抉择」例外，全书不超过 2–3 ">
+<style>
+:root {
+  --ink: #2b2926;
+  --paper: #f5f1e8;
+  --dim: #7b7366;
+  --line: #d9d0c0;
+  --soft: #efe9dd;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/2 "Songti SC", "Songti TC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+  letter-spacing: .02em;
+}
+
+header.site {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 30px 24px 0;
+  font-size: 14px;
+  letter-spacing: .34em;
+}
+
+header.site a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+header.site span {
+  color: var(--dim);
+  margin-left: 1em;
+  letter-spacing: .12em;
+}
+
+main {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 20px 24px 56px;
+}
+
+h1 {
+  font-size: 1.3em;
+  font-weight: 400;
+  line-height: 1.7;
+  margin: 1.3em 0 1em;
+  letter-spacing: .05em;
+}
+
+h1.lead {
+  font-size: 1.9em;
+  letter-spacing: .28em;
+  margin: 1.6em 0 .4em;
+}
+
+.lead-sub {
+  color: var(--dim);
+  font-size: .92em;
+  letter-spacing: .04em;
+  margin-bottom: 2.4em;
+}
+
+h2, h3, h4 {
+  font-weight: 400;
+  margin: 2em 0 .8em;
+  letter-spacing: .04em;
+}
+
+h2 { font-size: 1.1em; }
+
+p { margin: 0 0 1.15em; }
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--line);
+  margin: 2.4em 0;
+}
+
+blockquote {
+  margin: 1.5em 0;
+  padding-left: 1.1em;
+  border-left: 2px solid var(--line);
+  color: var(--dim);
+  font-size: .95em;
+}
+
+blockquote p { margin-bottom: .5em; }
+
+a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+a:hover { border-bottom-color: var(--ink); }
+
+/* 折叠的考据旁注 */
+details.note {
+  margin: .5em 0 1.6em;
+  padding: .1em 0 .1em 1.1em;
+  border-left: 2px solid var(--line);
+}
+
+details.note summary {
+  cursor: pointer;
+  list-style: none;
+  color: var(--dim);
+  font-size: .84em;
+  letter-spacing: .08em;
+  line-height: 1.9;
+  transition: color .2s;
+}
+
+details.note summary::-webkit-details-marker { display: none; }
+
+details.note summary:hover { color: var(--ink); }
+
+details.note summary::before {
+  content: "＋ ";
+  font-size: .9em;
+}
+
+details[open].note summary::before { content: "－ "; }
+
+details.note .note-body {
+  margin-top: .5em;
+  color: #48433b;
+  font-size: .92em;
+  line-height: 1.95;
+}
+
+details.note .note-body p { margin-bottom: .9em; }
+
+details.note .note-body p:last-child { margin-bottom: 0; }
+
+/* 目录 */
+ul.toc {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.6em;
+}
+
+ul.toc li {
+  border-top: 1px solid var(--line);
+  padding: .95em 0;
+  letter-spacing: .04em;
+}
+
+ul.toc li:last-child { border-bottom: 1px solid var(--line); }
+
+ul.toc a { border: 0; font-size: 1.06em; }
+
+ul.toc a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .34em;
+}
+
+li.empty { color: var(--dim); border: 0; }
+
+.memo {
+  color: var(--dim);
+  font-size: .88em;
+  letter-spacing: .05em;
+}
+
+footer {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 30px 24px 60px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 12px;
+  letter-spacing: .14em;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  flex-wrap: wrap;
+}
+
+footer .sig { letter-spacing: .08em; }
+
+code {
+  font-family: Consolas, Menlo, monospace;
+  font-size: .88em;
+  background: var(--soft);
+  padding: .1em .35em;
+}
+
+@media (max-width: 640px) {
+  body { font-size: 17px; line-height: 1.95; }
+  header.site { padding-top: 22px; }
+  main { padding: 14px 20px 40px; }
+  h1.lead { font-size: 1.6em; }
+  footer { padding: 24px 20px 44px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #d9d3c6;
+    --paper: #1b1a17;
+    --dim: #8c8375;
+    --line: #3a372f;
+    --soft: #24221d;
+  }
+  details.note .note-body { color: #b6ae9f; }
+}
+</style>
+</head>
+<body>
+<header class="site"><a href="index.html">半旧</a><span>写字的地方</span></header>
+<main>
+<h1>试写场 · 卷五 · 破戒</h1>
+<blockquote><p><strong>非正式编号</strong>：本场不占 ch 编号，待并入卷五某章。<br><strong>视角</strong>：副线升格（贴贺茂宗近，完整内心）。属 写作公约 副线规则的「不可逆抉择」例外，全书不超过 2–3 处。<br><strong>状态</strong>：试写稿 · 供作者判断文风与人物，未定稿。</p></blockquote>
+<hr>
+<p>一九四一年秋，滇黔交界。</p>
+<p>雨停了两天，雾没散。</p>
+<p>贺茂宗近蹲在木桩前。桩是新的，杉木削的，上头顶一块白漆木牌，牌上一个墨字：872。</p>
+<p>他伸手把牌子上的泥抹掉，抹了两下，又抹第三下。手指擦过那个"8"的时候，他停了一停。</p>
+<p>山风从背后过来，把雾推得歪了一下，又合上。</p>
+<p>他起身，绕着桩走了一圈。走得很慢，脚尖先落地，试地的软硬。走到第三圈，他停住，回头看了一眼来路。</p>
+<p>按他的算法，这里是艮位。可艮不该在这儿。</p>
+<p>炮火把这道脊削平了。原来连着东边高地的山梁，现在断成两截，中间是一片新翻的黄土——像被谁的指甲硬掐掉一块。他量过，从断口到桩子，三百四十步。他自己四〇年在满洲量过的一条旧路，是三百四十一步。两个数几乎一样，地形却不一样。</p>
+<p>他把皮包放在桩旁，打开。里面有一只黄铜小盘，一本脊背磨白的硬皮笔记。</p>
+<p>他没有立刻取盘。</p>
+<p>他先用日语低声说了一句什么，很轻，说完自己摇了头。然后改中文，问身后的人：</p>
+<p>"这地方，原来叫什么？"</p>
+<p>身后站着个四十来岁的男人，姓罗，本地的保长，左脸有一片麻。</p>
+<p>"叫八七二。"罗保长说。</p>
+<p>"八七二是标高。"</p>
+<p>"那我就知道八七二。"</p>
+<p>贺茂把笔记翻到"地名"那一栏。笔尖落下去，写了一个"8"，停住。</p>
+<p>他把笔提起来，又落下去，还是没写。</p>
+<p>"村里人呢？"</p>
+<p>"走光了。去年炸过一回，今年又炸。剩下能走的，都往西边去了。"</p>
+<p>"一个都不剩？"</p>
+<p>罗保长想了想。</p>
+<p>"坡上头还有一个。老太太，不肯走。"</p>
+<hr>
+<p>坡不高，走上去是一段塌了的院墙。墙里头一口灶，塌了半边，上面摆着三只碗，碗里积着雨水，水面上浮着两片叶子。</p>
+<p>老太太坐在灶边的小凳上，背对着坡口。头发全白，绾成很小的一个髻，一根黑木簪别着。靛蓝的褂子，肘上两块补丁，针脚很密。</p>
+<p>贺茂在她侧后方站了一会儿，没立刻开口。他把笔记合上塞回包里，空着手过去。</p>
+<p>他在她面前蹲下，让眼睛比她低一点。</p>
+<p>"老人家。"</p>
+<p>她抬眼看他。眼里没有惊，也没有怕。看了两秒，低下去。</p>
+<p>"这地方，从前叫什么？"他问。</p>
+<p>不答。</p>
+<p>"这座山，叫什么名字？"</p>
+<p>还是不答。</p>
+<p>他等。雾从檐下漫进来，把裤脚打湿一片。</p>
+<p>然后她开口了。</p>
+<p>不是说话，是念。像念经，又不像。声音很低，字与字之间没有停顿，一遍，一遍，又一遍：</p>
+<p>"老鹰嘴。老鹰嘴。老鹰嘴。"</p>
+<p>贺茂没有动。</p>
+<p>他听了三遍，才抬手，轻轻碰了一下她的袖口。</p>
+<p>"老人家，老鹰嘴，是这座山吗？"</p>
+<p>她不理他。只是念。</p>
+<p>他站起身，退开两步，回身问罗保长：</p>
+<p>"老鹰嘴，你听过没有？"</p>
+<p>罗保长摇头："没听过。我们这儿，山都叫坡、叫坳、叫冲。"</p>
+<p>"往东看。"贺茂抬手，"那块石头，探出去的。"</p>
+<p>罗保长顺着他的手看。雾薄了一层，果然有一块石头从山嘴边探出来，青灰色，尖头朝下，像半张开的嘴。</p>
+<p>"……像。"罗保长说，"是像个鹰嘴。"</p>
+<p>贺茂收回手。</p>
+<p>他站在原地，站了很久。久到罗保长以为他忘了自己在做什么。</p>
+<p>他确实在想别的事。</p>
+<p>七岁那年，师父教他的第一件事，不是结印，不是念祝词，是一句话：</p>
+<p><strong>名先于你。你只能借，不能给。</strong></p>
+<p>说这话时，师父用指尖敲了三下桌子。三下，不快不慢。</p>
+<p>从那以后，他做任何事之前都要先问名。问不到，他就退。退了三十年。</p>
+<p>他不是没遇见过无名之物。遇见过。一律不碰，绕开走。同行笑他迂，他不辩。因为他知道——<strong>一旦自己开口命名，他就不是在借，他是在给；给的人不是术士，是神。</strong></p>
+<p>他站在雾里，把这三十年想了一遍。</p>
+<p>然后他回到桩边，坐下，打开皮包，取出那只黄铜小盘。</p>
+<p>盘面刻着二十四山，字很小，被摩得很亮。他的手指在上面摸，摸到乾，摸到艮，摸到那一圈他一辈子没走错过的地方。</p>
+<p>现在他摸不出艮在哪里。</p>
+<p>不是因为地形改了。地形改了，可以重算。</p>
+<p>是因为这个地方<strong>没有名</strong>了。</p>
+<p>八七二不是名，是数。数是给纸看的，不是给地看的。地要有名字，才被叫；被叫，才应答；应答了，术才有落处。</p>
+<p>他抬头看雾。</p>
+<p>雾在动。不是被风推着横走的那种动，是从地底下往上冒的那种——一层一层，像有什么东西在土里呼气。</p>
+<p>"罗保长。"</p>
+<p>"在。"</p>
+<p>"这山嘴底下，从前埋过人没有？"</p>
+<p>罗保长愣了一下，嗓门低下去："埋过。老辈子说的。埋了多少，不知道。听说是逃荒的，也有说是兵。"</p>
+<p>"有碑吗？"</p>
+<p>"没有。那时候谁给立碑。"</p>
+<p>贺茂点了点头。</p>
+<p>他明白了。</p>
+<p>这个名字没有消失。它退化了。它从这个地方，退到一个人的嘴里；从那一个人的嘴里，退成一个只有她自己在念的音。地方还在，名字还在，中间那条线断了。</p>
+<p>他要做的不是找名字。名字找不到了。</p>
+<p>他要做的，是把名字按回去。</p>
+<hr>
+<p>他起身，走到老太太面前，第二次蹲下。</p>
+<p>"老人家。"</p>
+<p>她念："老鹰嘴。"</p>
+<p>"是这座山吗？"</p>
+<p>她念："老鹰嘴。"</p>
+<p>他把手伸出去，掌心向上，摊在她面前，不动。</p>
+<p>雾在他手背上凝成一层细水。</p>
+<p>过了很久——久到他以为不会有了——她抬起手，往东指了一下。</p>
+<p>那只手很轻，指尖抖着，指着那块探出去的石头。</p>
+<p>他把手收回来，合上，像接住了什么。</p>
+<hr>
+<p>他起身，对罗保长说：</p>
+<p>"请你退后三十步。不管听见什么，不要过来。"</p>
+<p>罗保长看看他，又看看老太太，退了。退到坡下，站住，回头看。</p>
+<p>贺茂从怀里取出一张白纸。不是符纸，就是普通的白纸，边上带着裁切的毛。</p>
+<p>他把纸铺在式盘上，从笔记夹层里抽出一支很短的铅笔。</p>
+<p>笔尖落在纸上，他停了一停。</p>
+<p>那一停很短。短到如果罗保长提着灯在跟前看，也未必看得出。</p>
+<p>然后他写。</p>
+<p>老。鹰。嘴。</p>
+<p>三个字，一笔一笔，写得很慢，像刻。</p>
+<p>写完，他把纸折起来，压在式盘底下。</p>
+<p>然后他开口念。</p>
+<p>念的是一段很老的祝词，声音不高，字音拖得很长。念到第二遍的中段，他停了一下。</p>
+<p>停的时候没有抬头。手按在式盘上，指节泛白。</p>
+<p>那一停，停了大约三个呼吸。</p>
+<p>然后他继续念完。</p>
+<p>念完最后一个音，他没有立刻动。</p>
+<p>雾开始退。</p>
+<p>不是一下子散开，是从最外一层开始，慢慢地、一层一层往山下退。退过那块鹰嘴石，退过断掉的山梁，退到坡下罗保长站的地方，绕开他，继续往下走。</p>
+<p>山顶露出来了。</p>
+<p>天是灰的。太阳没有出来。</p>
+<p>贺茂蹲下去，把式盘掀开，抽出那张纸。</p>
+<p>纸上的三个字，墨还没干透。</p>
+<p>他看着那三个字，看了很久。久到墨干了。</p>
+<p>然后他用中文说了一句话，声音很低，像说给自己听：</p>
+<p><strong>"我给它定了名。"</strong></p>
+<hr>
+<p>坡下，罗保长探着头问："先生，成了？"</p>
+<p>贺茂没有回答。</p>
+<p>他把那张纸折成四折，塞进笔记的夹层里，合上，扣好。</p>
+<p>站起来，拍了拍膝盖上的土。</p>
+<p>雾已经退到很远的地方。整个山嘴露在灰天底下，那块石头还探着，尖头朝下。</p>
+<p>他看了那块石头一眼。</p>
+<p>然后背起皮包，往坡下走。</p>
+<p>走到罗保长身边时，他停了一下：</p>
+<p>"明天，你带我去见那几个往西走的人。"</p>
+<p>"做啥？"</p>
+<p>"问他们，"他说，"还记不记得这个地方原来的名字。"</p>
+<hr>
+<details class="note"><summary>为什么“这盘不作数”</summary><div class="note-body"><p>罗盘一周天三百六十度，盘面分七十二格，一格五度。针不正压格心、压在格与格的界线上，就叫“兼向”——一格之外，又带上了另一格。</p>
+<p>沈氏玄空有一条规矩：兼过三度，须另起一局（起星）；不起星仍照旧断，术语叫“差错出卦”。卦与卦的界线一旦越过，读出来的已经不是原来那一卦了。</p>
+<p>所以沈砚秋说的是“不作数”，不是“凶”。盘没读错，是这一盘不能拿来断吉凶。这是行内话，说给懂的人听——满场只有老地师听明白了，所以他脸色变了。</p>
+<p>依《沈氏玄空学》卷六“兼向”。</p></div></details>
+<details class="note"><summary>七十二格，一格五度</summary><div class="note-body"><p>周天三百六十度，分七十二格，一格五度。文中说“七十二格一格五度”，不是随手写的数，是行内报数的方式：说格不说度，省事，也显得内行。</p></div></details>
+<details class="note"><summary>艮</summary><div class="note-body"><p>八卦之一，方位在东北。</p>
+<p>形势派看地，先定方位再谈形势：方位一错，“龙脉”“山环水抱”这些话就没有落点。这一带的山脊被炮火削平了一段，地形改了，按旧图算出来的艮位对不上眼前——他绕桩走了三圈，是在用脚重新量，不是在等神示。</p></div></details></main>
+<footer><span>© 半旧 · 2026</span><span class="sig">写完了就放在这儿，看见的人自己拿走</span></footer>
+</body>
+</html>
