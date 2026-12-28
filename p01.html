@@ -501,8 +501,44 @@ body.playing { padding-bottom: 44px; }
   transform-origin: left center;
 }
 
+.listen {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin: 26px 0 6px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--dim);
+  border-radius: 2px;
+  color: var(--dim);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.listen[hidden] { display: none; }
+
+.listen .lcap { flex: 1 1 auto; min-width: 12em; }
+
+.listen button {
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 3px 13px;
+  cursor: pointer;
+}
+
+.listen button:hover { border-color: var(--ink); }
+
+.listen button:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
 @media (max-width: 640px) {
   .player { padding: 8px 14px; gap: 9px; }
+  .listen { margin: 20px 0 4px; padding: 8px 12px; }
 }
 </style>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("bj-theme");if(t){d.dataset.theme=t}var f=localStorage.getItem("bj-font");if(f){d.dataset.font=f}var s=localStorage.getItem("bj-fs");if(s){d.style.setProperty("--fs",s+"px")}}catch(e){}})()</script>
@@ -511,6 +547,7 @@ body.playing { padding-bottom: 44px; }
 <header class="site"><a href="index.html">半旧</a><span>写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="设置"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.9v1.7M8 12.4v1.7M1.9 8h1.7M12.4 8h1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><div class="trow"><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div><div class="trow"><span class="tcap">音色</span><select id="vsel" aria-label="朗读音色"></select></div><div class="trow"><span class="tcap">语速</span><button type="button" data-rate="0.8" title="慢">0.8</button><button type="button" data-rate="0.95" title="偏慢">0.95</button><button type="button" data-rate="1.1" title="偏快">1.1</button><button type="button" data-rate="1.3" title="快">1.3</button></div></div></header>
 <main>
 <h1>试写场 · 卷五 · 破戒</h1>
+<div class="listen" id="listen" hidden><span class="lcap" data-lcap>这一章配了朗读，要不要现在听？</span><button type="button" data-listen="yes">听</button><button type="button" data-listen="no">先自己看</button></div>
 <p data-p="1">一九四一年秋，滇黔交界。</p>
 <p data-p="2">雨停了两天，雾没散。</p>
 <p data-p="3">贺茂宗近蹲在木桩前。桩是新的，杉木削的，上头顶一块白漆木牌，牌上一个墨字：872。</p>
@@ -855,6 +892,7 @@ body.playing { padding-bottom: 44px; }
     }
 
     var cur = null;
+    var seen = false;
     function setNow(p) {
       if (cur === p) return;
       if (cur && byP[cur]) byP[cur].classList.remove("now");
@@ -877,7 +915,7 @@ body.playing { padding-bottom: 44px; }
       if (!d) return;
       pall.textContent = mmss(d);
       pfill.style.transform = "scaleX(" + (audio.currentTime / d) + ")";
-      setNow(markAt(audio.currentTime));
+      if (seen) setNow(markAt(audio.currentTime));
     }
 
     function isOn() { return !audio.paused && !audio.ended; }
@@ -903,7 +941,7 @@ body.playing { padding-bottom: 44px; }
     pbtn.addEventListener("click", toggle);
     audio.addEventListener("timeupdate", paint);
     audio.addEventListener("loadedmetadata", paint);
-    audio.addEventListener("play", function () { show(true); });
+    audio.addEventListener("play", function () { seen = true; show(true); });
     audio.addEventListener("pause", function () { show(false); });
     audio.addEventListener("ended", function () { show(false); setNow(null); });
 
@@ -915,6 +953,30 @@ body.playing { padding-bottom: 44px; }
       audio.currentTime = x * d;
       paint();
     });
+
+    var ask = document.getElementById("listen");
+    if (ask) {
+      var akey = "bj-listen:" + location.pathname;
+      var picked = null;
+      try { picked = localStorage.getItem(akey); } catch (e) {}
+      var askCap = function () {
+        var c = ask.querySelector("[data-lcap]");
+        var d2 = audio.duration;
+        if (c && d2) c.textContent = "这一章配了朗读，" + mmss(d2) + "，要不要现在听？";
+      };
+      if (!picked) { askCap(); ask.hidden = false; }
+      audio.addEventListener("loadedmetadata", askCap);
+      ask.addEventListener("click", function (ev) {
+        var t = ev.target;
+        while (t && t !== ask && !(t.getAttribute && t.getAttribute("data-listen"))) t = t.parentNode;
+        if (!t || !t.getAttribute) return;
+        var v = t.getAttribute("data-listen");
+        if (!v) return;
+        try { localStorage.setItem(akey, v); } catch (e) {}
+        ask.hidden = true;
+        if (v === "yes") toggle();
+      });
+    }
 
     var rbs = document.querySelectorAll("[data-rate]");
     audio.playbackRate = BJ.rate || 1;
