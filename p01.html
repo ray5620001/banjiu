@@ -139,40 +139,40 @@ header.site a {
   text-decoration: none;
 }
 
-header.site .hrow span {
+header.site .hrow .tag {
   color: var(--dim);
   margin-left: 1em;
   letter-spacing: .12em;
 }
 
-/* 上一章 / 下一章 */
-header.site .chnav {
+/* 上一章 / 下一章：左右两角 */
+header.site .pn {
+  flex: 0 0 auto;
   display: inline-flex;
-  gap: .35em;
-  margin-left: 1em;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75em;
+  padding: .04em .3em;
+  font-size: 16px;
+  line-height: 1.45;
   letter-spacing: 0;
-}
-
-header.site .chnav a {
-  font-size: 12px;
-  line-height: 1.3;
   color: var(--dim);
+  background: none;
   border: 1px solid var(--dotline);
   border-radius: 3px;
-  padding: .28em .6em;
-  letter-spacing: 0;
+  text-decoration: none;
   transition: color .15s, border-color .15s;
 }
 
-header.site .chnav a:hover {
-  color: var(--ink);
-  border-color: var(--dim);
-}
+header.site .pn:hover { color: var(--ink); border-color: var(--dim); }
 
-header.site .chnav a[aria-disabled="true"] {
-  opacity: .32;
+header.site .pn.prev { margin-right: .55em; }
+
+header.site .pn.next { margin-left: .55em; }
+
+header.site .pn.off {
+  opacity: .26;
   pointer-events: none;
-  border-style: dashed;
 }
 
 /* 顶栏里的播放控制行 */
@@ -655,7 +655,7 @@ body.dragging { user-select: none; }
 <body>
 <div class="hot" id="hot" aria-hidden="true"></div>
 <header class="site">
-<div class="hrow"><a class="brand" href="index.html">半旧</a><span class="tag">写字的地方</span><span class="chnav"><a href="#" aria-disabled="true" title="这是第一章">‹ 上一章</a><a href="#" aria-disabled="true" title="后面还没写">下一章 ›</a></span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="设置"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.9v1.7M8 12.4v1.7M1.9 8h1.7M12.4 8h1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><div class="trow"><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div><div class="trow"><span class="tcap">语速</span><button type="button" data-rate="0.8" title="慢">0.8</button><button type="button" data-rate="0.95" title="偏慢">0.95</button><button type="button" data-rate="1.1" title="偏快">1.1</button><button type="button" data-rate="1.3" title="快">1.3</button></div></div></div>
+<div class="hrow"><span class="pn off prev" title="这已经是第一章">‹</span><a class="brand" href="index.html">半旧</a><span class="tag">写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="设置"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.9v1.7M8 12.4v1.7M1.9 8h1.7M12.4 8h1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><div class="trow"><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div><div class="trow"><span class="tcap">语速</span><button type="button" data-rate="0.8" title="慢">0.8</button><button type="button" data-rate="0.95" title="偏慢">0.95</button><button type="button" data-rate="1.1" title="偏快">1.1</button><button type="button" data-rate="1.3" title="快">1.3</button></div></div><span class="pn off next" title="后面还没写">›</span></div>
 <div class="hplay pctl" id="hplay" hidden><span class="pt" data-cur>0:00</span><span class="pbar" role="slider" tabindex="0" aria-label="播放进度"><i></i><b class="pdot"></b></span><span class="pt" data-all>0:00</span></div>
 </header>
 <main>
@@ -949,9 +949,6 @@ body.dragging { user-select: none; }
     closeBar();
   });
   window.addEventListener("scroll", closeBar, { passive: true });
-
-  openBar();
-  later(2400);
 })();
 </script>
 <script>
