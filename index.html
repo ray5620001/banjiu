@@ -346,6 +346,19 @@ header.site .tpane button[data-font="kai"] { font-family: "Kaiti SC", "KaiTi", "
 header.site .tpane button[data-font="hei"] { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
 header.site .tpane button[data-font="fang"] { font-family: "FangSong", "STFangsong", "仿宋", serif; }
 
+/* 朗读 */
+header.site #speak {
+  padding: .3em .42em;
+  display: inline-flex;
+  align-items: center;
+}
+
+header.site #speak svg { display: block; }
+
+::highlight(bj-read) {
+  background-color: rgba(146, 128, 92, .3);
+}
+
 code {
   font-family: Consolas, Menlo, monospace;
   font-size: .88em;
@@ -384,7 +397,7 @@ html[data-theme="ye"] details.note .note-body { color: #b6ae9f; }
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("bj-theme");if(t){d.dataset.theme=t}var f=localStorage.getItem("bj-font");if(f){d.dataset.font=f}var s=localStorage.getItem("bj-fs");if(s){d.style.setProperty("--fs",s+"px")}}catch(e){}})()</script>
 </head>
 <body>
-<header class="site"><a href="index.html">半旧</a><span>写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="换字体">字</button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div></header>
+<header class="site"><a href="index.html">半旧</a><span>写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="换字体">字</button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div></header>
 <main>
 <h1 class="lead">半旧</h1>
 <p class="lead-sub">民国，风水，一桩一桩的坟。写完了再放上来。</p>
@@ -481,6 +494,139 @@ html[data-theme="ye"] details.note .note-body { color: #b6ae9f; }
     });
   }
   syncFs();
+})();
+</script>
+<script>
+(function () {
+  var synth = window.speechSynthesis;
+  var btn = document.getElementById("speak");
+  if (!synth || !btn) return;
+
+  var ICON_PAUSE = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M5 4h2.3v8H5zM8.7 4H11v8H8.7z" fill="currentColor"/></svg>';
+  var ICON_SPEAK = btn.innerHTML;
+
+  var zh = null;
+  function pick() {
+    var vs = synth.getVoices() || [];
+    var c = vs.filter(function (v) { return /^zh/i.test(v.lang); });
+    var best = null;
+    for (var i = 0; i < c.length; i++) {
+      if (/yunxi|云希|xiaoxiao|晓晓|tingting|婷婷|google/i.test(c[i].name)) { best = c[i]; break; }
+    }
+    zh = best || c[0] || null;
+  }
+  pick();
+  if ("onvoiceschanged" in synth) synth.onvoiceschanged = pick;
+
+  var blocks = [];
+  var list = document.querySelectorAll("main p");
+  for (var i = 0; i < list.length; i++) {
+    var el = list[i];
+    if (el.closest("details")) continue;
+    var chars = [], text = "";
+    (function walk(node) {
+      for (var c = node.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) {
+          var t = c.nodeValue;
+          for (var k = 0; k < t.length; k++) { chars.push([c, k]); }
+          text += t;
+        } else if (c.nodeType === 1 && c.nodeName !== "DETAILS") {
+          walk(c);
+        }
+      }
+    })(el);
+    if (text.trim()) blocks.push({ el: el, text: text, chars: chars });
+  }
+
+  var plans = [];
+  var re = /[^。！？!?…；;]+[。！？!?…；;]+[”’」』"']*|[^。！？!?…；;]+$/g;
+  for (var b = 0; b < blocks.length; b++) {
+    var blk = blocks[b], m;
+    re.lastIndex = 0;
+    while ((m = re.exec(blk.text))) {
+      var a = m.index, z = a + m[0].length;
+      if (m[0].trim()) plans.push({ text: m[0].trim(), el: blk.el, chars: blk.chars, a: a, b: z });
+      if (!m[0].length) re.lastIndex++;
+    }
+  }
+  if (!plans.length) return;
+
+  var mode = "idle", dead = false;
+
+  function paint(p) {
+    if (!window.CSS || !CSS.highlights || !window.Highlight) return;
+    try {
+      var st = p.chars[p.a], en = p.chars[p.b - 1];
+      var r = document.createRange();
+      r.setStart(st[0], st[1]);
+      r.setEnd(en[0], en[1] + 1);
+      CSS.highlights.set("bj-read", new Highlight(r));
+    } catch (e) {}
+  }
+
+  function unpaint() {
+    if (window.CSS && CSS.highlights) CSS.highlights.delete("bj-read");
+  }
+
+  function follow(el) {
+    var r = el.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > window.innerHeight - 70) {
+      try { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      catch (e) { el.scrollIntoView(); }
+    }
+  }
+
+  function say(k) {
+    if (dead) return;
+    if (k >= plans.length) { stop(); return; }
+    var p = plans[k];
+    follow(p.el);
+    paint(p);
+    var u = new SpeechSynthesisUtterance(p.text);
+    u.lang = "zh-CN";
+    u.rate = 0.95;
+    if (zh) u.voice = zh;
+    u.onend = function () { if (!dead) say(k + 1); };
+    u.onerror = function (ev) {
+      if (dead) return;
+      if (ev && ev.error === "not-allowed") { stop(); return; }
+      say(k + 1);
+    };
+    synth.speak(u);
+  }
+
+  function stop() {
+    dead = true;
+    mode = "idle";
+    try { synth.cancel(); } catch (e) {}
+    unpaint();
+    btn.innerHTML = ICON_SPEAK;
+    btn.setAttribute("aria-label", "朗读正文");
+  }
+
+  btn.addEventListener("click", function () {
+    if (mode === "idle") {
+      dead = false;
+      mode = "playing";
+      btn.innerHTML = ICON_PAUSE;
+      btn.setAttribute("aria-label", "暂停朗读");
+      say(0);
+    } else if (mode === "playing") {
+      mode = "paused";
+      btn.innerHTML = ICON_SPEAK;
+      btn.setAttribute("aria-label", "继续朗读");
+      try { synth.pause(); } catch (e) {}
+    } else {
+      mode = "playing";
+      btn.innerHTML = ICON_PAUSE;
+      btn.setAttribute("aria-label", "暂停朗读");
+      try { synth.resume(); } catch (e) {}
+    }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && mode !== "idle") stop();
+  });
 })();
 </script>
 </body>
