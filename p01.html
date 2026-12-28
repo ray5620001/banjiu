@@ -297,6 +297,13 @@ header.site .tpane button:hover {
   border-color: var(--dim);
 }
 
+header.site .tb:focus { outline: none; }
+
+header.site .tb:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
 header.site .tb:disabled {
   opacity: .35;
   cursor: default;
@@ -841,8 +848,8 @@ body.playing { padding-bottom: 44px; }
 
     function follow(el) {
       var r = el.getBoundingClientRect();
-      if (r.top < 70 || r.bottom > window.innerHeight - 90) {
-        try { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      if (r.top < 90 || r.bottom > window.innerHeight - 110) {
+        try { el.scrollIntoView({ block: "center" }); }
         catch (e) { el.scrollIntoView(); }
       }
     }
@@ -1003,8 +1010,8 @@ body.playing { padding-bottom: 44px; }
 
   function follow(el) {
     var r = el.getBoundingClientRect();
-    if (r.top < 70 || r.bottom > window.innerHeight - 70) {
-      try { el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    if (r.top < 90 || r.bottom > window.innerHeight - 110) {
+      try { el.scrollIntoView({ block: "center" }); }
       catch (e) { el.scrollIntoView(); }
     }
   }
