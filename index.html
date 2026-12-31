@@ -218,11 +218,11 @@ body.bar-push main { padding-top: var(--hdr, 74px); }
   z-index: 44;
   width: 30px;
   padding: 14px 0;
-  border: 1px solid var(--dotline);
-  border-left: 0;
+  border: 0;
   border-radius: 0 3px 3px 0;
-  background: var(--paper);
+  background: transparent;
   color: var(--dim);
+  opacity: .5;
   font-family: inherit;
   font-size: 12px;
   letter-spacing: .12em;
@@ -231,7 +231,7 @@ body.bar-push main { padding-top: var(--hdr, 74px); }
   writing-mode: vertical-rl;
 }
 
-.side-tab:hover { color: var(--ink); border-color: var(--dim); }
+.side-tab:hover { color: var(--ink); background: transparent; opacity: .85; }
 
 body.side-open .side-tab { display: none; }
 
