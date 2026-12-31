@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第七章 水口对表 · 半旧</title>
+<meta name="description" content=" 一  旧书肆的柜台挨着门框。木面让茶水洇出几圈深印子。  沈砚秋把抄了一半的四至单子压在镇纸底下，伸手翻桌角那摞青布面儿的旧县志。  指腹擦过书脊，干透的浆糊">
+<style>
+/* 纸色：米色纸（默认）· 月白 · 旧宣 · 墨夜 */
+:root,
+html[data-theme="paper"] {
+  --ink: #2b2926;
+  --paper: #f5f1e8;
+  --dim: #7b7366;
+  --line: #d9d0c0;
+  --soft: #efe9dd;
+  --dotline: rgba(43, 41, 38, .3);
+  --font: "Songti SC", "Songti TC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+  --fs: 18px;
+}
+
+html[data-theme="bai"] {
+  --ink: #2c2c29;
+  --paper: #f8f8f5;
+  --dim: #7c7a73;
+  --line: #dddcd5;
+  --soft: #efefeb;
+}
+
+html[data-theme="xuan"] {
+  --ink: #3a3226;
+  --paper: #efe6cf;
+  --dim: #7d7360;
+  --line: #d7c9ab;
+  --soft: #e7dcc2;
+}
+
+html[data-theme="ye"] {
+  --ink: #d9d3c6;
+  --paper: #1b1a17;
+  --dim: #8c8375;
+  --line: #3a372f;
+  --soft: #24221d;
+  --dotline: rgba(217, 211, 198, .38);
+}
+
+html[data-font="kai"] {
+  --font: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "Noto Serif CJK SC", serif;
+}
+
+html[data-font="hei"] {
+  --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Helvetica Neue", sans-serif;
+}
+
+html[data-font="fang"] {
+  --font: "FangSong", "STFangsong", "仿宋", "Songti SC", serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs);
+  line-height: 2;
+  letter-spacing: .02em;
+}
+
+header.site {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 10px 0 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .07);
+  font-size: 14px;
+  transform: translateY(-104%);
+  transition: transform .22s ease;
+}
+
+body.bar-open header.site { transform: none; }
+
+header.site .hrow {
+  position: relative;
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 0 24px 6px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 6px;
+  letter-spacing: .34em;
+}
+
+/* 顶部那条感应区：鼠标移到上沿、手指点一下，调节栏就下来 */
+.hot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  z-index: 39;
+  cursor: pointer;
+}
+
+.hot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 40px;
+  height: 3px;
+  margin-left: -20px;
+  border-radius: 2px;
+  background: var(--line);
+  opacity: .75;
+}
+
+body.playing:not(.bar-open) .hot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: var(--pg, 0%);
+  background: rgba(146, 128, 92, .55);
+}
+
+html[data-theme="ye"] body.playing:not(.bar-open) .hot::before { background: rgba(214, 203, 178, .45); }
+
+header.site a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+header.site .hrow .tag {
+  color: var(--dim);
+  margin-left: 1em;
+  letter-spacing: .12em;
+}
+
+/* 上一章 / 下一章：左右两角 */
+header.site .pn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75em;
+  padding: .04em .3em;
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--dim);
+  background: none;
+  border: 1px solid var(--dotline);
+  border-radius: 3px;
+  text-decoration: none;
+  transition: color .15s, border-color .15s;
+}
+
+header.site .pn:hover { color: var(--ink); border-color: var(--dim); }
+
+header.site .pn.prev { margin-right: .55em; }
+
+header.site .pn.next { margin-left: auto; }
+
+header.site .pn.off {
+  opacity: .26;
+  pointer-events: none;
+}
+
+/* 顶栏里的播放控制行 */
+header.site .hplay {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 0 24px 5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--dim);
+}
+
+header.site .hplay[hidden] { display: none; }
+
+main {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 20px 24px 56px;
+  transition: padding-top .22s ease;
+}
+
+body.bar-push main { padding-top: var(--hdr, 74px); }
+
+/* 侧边目录：默认收成左侧把手，展开为浮层，正文始终居中 */
+:root { --side-w: 15em; }
+
+#side-toggle { display: none; }
+
+/* 左侧常驻把手（可展开标记） */
+.side-tab {
+  position: fixed;
+  left: 0;
+  top: 38%;
+  z-index: 44;
+  width: 30px;
+  padding: 14px 0;
+  border: 1px solid var(--dotline);
+  border-left: 0;
+  border-radius: 0 3px 3px 0;
+  background: var(--paper);
+  color: var(--dim);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: .12em;
+  line-height: 1.6;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+}
+
+.side-tab:hover { color: var(--ink); border-color: var(--dim); }
+
+body.side-open .side-tab { display: none; }
+
+aside.side {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--side-w);
+  z-index: 46;
+  overflow-y: auto;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  padding: 26px 18px 40px;
+  transform: translateX(-100%);
+  transition: transform .22s ease;
+  box-shadow: 10px 0 30px rgba(0, 0, 0, .12);
+}
+
+body.side-open aside.side { transform: none; }
+
+.side-head {
+  padding-bottom: 1em;
+  margin-bottom: 1.2em;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: .05em;
+}
+
+.side-book { display: block; font-size: 1.02em; letter-spacing: .12em; }
+
+.side-sub {
+  display: block;
+  color: var(--dim);
+  font-size: .8em;
+  margin-top: .3em;
+  letter-spacing: .08em;
+}
+
+ul.side-toc { list-style: none; padding: 0; margin: 0; }
+
+ul.side-toc a {
+  display: block;
+  padding: .62em 0 .62em .8em;
+  border: 0;
+  color: var(--dim);
+  font-size: .93em;
+  line-height: 1.7;
+  letter-spacing: .03em;
+  border-left: 2px solid transparent;
+}
+
+ul.side-toc a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+ul.side-toc a.active {
+  color: var(--ink);
+  font-weight: 600;
+  border-left-color: var(--dim);
+}
+
+.side-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(0, 0, 0, .28);
+}
+
+.side-mask[hidden] { display: none; }
+
+/* 正文底部翻章 */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 34px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.pager a,
+.pager span.off {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 46%;
+  border: 0;
+  text-decoration: none;
+}
+
+.pager-next { text-align: right; margin-left: auto; }
+
+.pager .pg-dir {
+  color: var(--dim);
+  font-size: .8em;
+  letter-spacing: .12em;
+}
+
+.pager .pg-title {
+  color: var(--ink);
+  font-size: .98em;
+  line-height: 1.6;
+}
+
+.pager a:hover .pg-title {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+.pager span.off { opacity: .3; pointer-events: none; }
+
+/* 末章下一章：待续提示，不抹灰 */
+.pager span.pending { opacity: .75; }
+
+.pager span.pending .pg-dir { color: var(--dim); }
+
+.pager span.pending .pg-title { color: var(--dim); }
+
+/* 页底最后更新时间：小字、灰、居中 */
+.upd {
+  margin: 22px 0 0;
+  color: var(--dim);
+  font-size: .8em;
+  letter-spacing: .06em;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  #side-toggle { display: inline-flex; }
+  .side-tab { display: none; }
+}
+
+h1 {
+  font-size: 1.3em;
+  font-weight: 400;
+  line-height: 1.7;
+  margin: 1.3em 0 1em;
+  letter-spacing: .05em;
+}
+
+/* 首页封面 */
+figure.cover {
+  margin: 0 0 1.6em;
+  text-align: center;
+}
+
+figure.cover img {
+  display: block;
+  width: min(100%, 21em);
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .16);
+}
+
+h1.lead {
+  font-size: 1.9em;
+  letter-spacing: .28em;
+  margin: 1.6em 0 .4em;
+}
+
+.lead-sub {
+  color: var(--dim);
+  font-size: .92em;
+  letter-spacing: .04em;
+  margin-bottom: 2.4em;
+}
+
+h2, h3, h4 {
+  font-weight: 400;
+  margin: 2em 0 .8em;
+  letter-spacing: .04em;
+}
+
+h2 { font-size: 1.1em; }
+
+p { margin: 0 0 1.15em; }
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--line);
+  margin: 2.4em 0;
+}
+
+blockquote {
+  margin: 1.5em 0;
+  padding-left: 1.1em;
+  border-left: 2px solid var(--line);
+  color: var(--dim);
+  font-size: .95em;
+}
+
+blockquote p { margin-bottom: .5em; }
+
+a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+a:hover { border-bottom-color: var(--ink); }
+
+/* 折叠的考据旁注 */
+details.note {
+  margin: .5em 0 1.6em;
+  padding: .1em 0 .1em 1.1em;
+  border-left: 2px solid var(--line);
+}
+
+details.note summary {
+  cursor: pointer;
+  list-style: none;
+  color: var(--dim);
+  font-size: .84em;
+  letter-spacing: .08em;
+  line-height: 1.9;
+  transition: color .2s;
+}
+
+details.note summary::-webkit-details-marker { display: none; }
+
+details.note summary:hover { color: var(--ink); }
+
+details.note summary::before {
+  content: "＋ ";
+  font-size: .9em;
+}
+
+details[open].note summary::before { content: "－ "; }
+
+details.note .note-body {
+  margin-top: .5em;
+  color: #48433b;
+  font-size: .92em;
+  line-height: 1.95;
+}
+
+details.note .note-body p { margin-bottom: .9em; }
+
+details.note .note-body p:last-child { margin-bottom: 0; }
+
+/* 目录 */
+ul.toc {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.6em;
+}
+
+ul.toc li {
+  border-top: 1px solid var(--line);
+  padding: .95em 0;
+  letter-spacing: .04em;
+}
+
+ul.toc li:last-child { border-bottom: 1px solid var(--line); }
+
+ul.toc a { border: 0; font-size: 1.06em; }
+
+ul.toc a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .34em;
+}
+
+li.empty { color: var(--dim); border: 0; }
+
+.memo {
+  color: var(--dim);
+  font-size: .88em;
+  letter-spacing: .05em;
+}
+
+footer {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 30px 24px 60px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-size: 12px;
+  letter-spacing: .14em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  text-align: center;
+}
+
+footer .sig { letter-spacing: .08em; }
+
+/* 换纸色的小圆点 */
+header.site .papers {
+  display: inline-flex;
+  gap: .55em;
+  align-items: center;
+  margin-left: auto;
+  letter-spacing: 0;
+}
+
+header.site .papers button {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 1px solid var(--dotline);
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+  transition: box-shadow .15s;
+}
+
+header.site .papers button[data-set="paper"] { --swatch: #f5f1e8; }
+header.site .papers button[data-set="bai"] { --swatch: #f8f8f5; }
+header.site .papers button[data-set="xuan"] { --swatch: #efe6cf; }
+header.site .papers button[data-set="ye"] { --swatch: #1b1a17; }
+
+header.site .papers button[aria-pressed="true"] { box-shadow: 0 0 0 1.6px var(--ink); }
+
+/* 字体与字号 */
+header.site .type {
+  display: inline-flex;
+  align-items: center;
+  gap: .28em;
+  margin-left: .9em;
+  letter-spacing: 0;
+}
+
+header.site #tbtn { margin-right: .32em; }
+
+header.site .tb,
+header.site .tpane button {
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--dim);
+  background: none;
+  border: 1px solid var(--dotline);
+  border-radius: 3px;
+  padding: .28em .55em;
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+}
+
+header.site .tb:hover,
+header.site .tpane button:hover {
+  color: var(--ink);
+  border-color: var(--dim);
+}
+
+header.site .tb:focus { outline: none; }
+
+header.site .tb:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+header.site .tb:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+header.site .tb[aria-expanded="true"] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+header.site .tpane {
+  position: absolute;
+  right: 24px;
+  top: calc(100% + 8px);
+  display: grid;
+  gap: 9px;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .1);
+  letter-spacing: 0;
+  z-index: 30;
+}
+
+header.site .tpane[hidden] { display: none; }
+
+header.site .tcap {
+  color: var(--dim);
+  margin-right: .4em;
+  min-width: 2.6em;
+}
+
+header.site .trow {
+  display: flex;
+  align-items: center;
+  gap: .3em;
+}
+
+header.site .tpane select {
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--dotline);
+  border-radius: 3px;
+  padding: .22em .35em;
+  max-width: 13em;
+  cursor: pointer;
+}
+
+header.site .tpane button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+header.site .tpane button {
+  min-width: 2.2em;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+header.site .tpane button[data-font="song"] { font-family: "Songti SC", SimSun, serif; }
+header.site .tpane button[data-font="kai"] { font-family: "Kaiti SC", "KaiTi", "楷体", serif; }
+header.site .tpane button[data-font="hei"] { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+header.site .tpane button[data-font="fang"] { font-family: "FangSong", "STFangsong", "仿宋", serif; }
+
+/* 朗读 */
+header.site #speak {
+  padding: .3em .42em;
+  display: inline-flex;
+  align-items: center;
+}
+
+header.site #speak svg { display: block; }
+
+::highlight(bj-read) {
+  background-color: rgba(146, 128, 92, .3);
+}
+
+code {
+  font-family: Consolas, Menlo, monospace;
+  font-size: .88em;
+  background: var(--soft);
+  padding: .1em .35em;
+}
+
+@media (max-width: 640px) {
+  :root { --fs: 17px; }
+  body { line-height: 1.95; }
+  header.site { padding-top: 8px; }
+  header.site .tpane { right: 16px; }
+  main { padding: 14px 20px 40px; }
+  h1.lead { font-size: 1.6em; }
+  footer { padding: 24px 20px 44px; }
+}
+
+@media (max-width: 520px) {
+  header.site .hrow .tag { display: none; }
+  header.site .hrow { letter-spacing: .12em; }
+}
+
+/* 没手动挑过纸色的人：跟随系统 */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --ink: #d9d3c6;
+    --paper: #1b1a17;
+    --dim: #8c8375;
+    --line: #3a372f;
+    --soft: #24221d;
+  }
+  html:not([data-theme]) details.note .note-body { color: #b6ae9f; }
+}
+
+html[data-theme="ye"] details.note .note-body { color: #b6ae9f; }
+
+/* 听书：念到哪段，哪段浅底、左边一道竖线 */
+main p.now {
+  background: rgba(146, 128, 92, .16);
+  box-shadow: inset 2px 0 0 rgba(146, 128, 92, .62);
+}
+
+html[data-theme="ye"] main p.now {
+  background: rgba(214, 203, 178, .1);
+  box-shadow: inset 2px 0 0 rgba(214, 203, 178, .45);
+}
+
+.pctl .pt {
+  font-variant-numeric: tabular-nums;
+  min-width: 2.6em;
+  text-align: center;
+}
+
+.pctl .pbtn {
+  display: inline-flex;
+  align-items: center;
+  padding: .28em .4em;
+  color: var(--dim);
+  background: none;
+  border: 1px solid var(--dotline);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.pctl .pbtn:hover { color: var(--ink); border-color: var(--dim); }
+
+.pctl .pbtn svg { display: block; }
+
+.pctl .pbar {
+  position: relative;
+  flex: 1;
+  height: 18px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.pctl .pbar::before,
+.pctl .pbar i {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+  transition: height .12s ease, margin-top .12s ease;
+}
+
+.pctl .pbar::before { background: var(--line); }
+
+.pctl .pbar i {
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.pctl .pbar:hover::before,
+.pctl .pbar:hover i,
+body.dragging .pbar::before,
+body.dragging .pbar i {
+  height: 4px;
+  margin-top: -2px;
+}
+
+.pctl .pdot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--paper);
+  pointer-events: none;
+  transition: width .12s ease, height .12s ease, margin .12s ease;
+}
+
+.pctl .pbar:hover .pdot,
+body.dragging .pdot {
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+}
+
+body.dragging { user-select: none; }
+
+/* 轻档防盗：正文禁选 + 水印溯源 */
+main, main h1, main h2, main p, main li, main figure, main aside {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.watermark {
+  position: fixed;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.watermark::before {
+  content: "半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》";
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-28deg);
+  white-space: pre;
+  font-size: 15px;
+  letter-spacing: .35em;
+  line-height: 3.6;
+  text-align: center;
+  color: var(--ink);
+  opacity: .05;
+}
+
+.listen {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin: 26px 0 6px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--dim);
+  border-radius: 2px;
+  color: var(--dim);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.listen[hidden] { display: none; }
+
+.listen .lcap { flex: 1 1 auto; min-width: 12em; }
+
+.listen button {
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 3px 13px;
+  cursor: pointer;
+}
+
+.listen button:hover { border-color: var(--ink); }
+
+.listen button:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  header.site .hplay { padding: 0 16px 9px; gap: 9px; }
+  .hot { height: 38px; }
+  .listen { margin: 20px 0 4px; padding: 8px 12px; }
+}
+</style>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("bj-theme");if(t){d.dataset.theme=t}var f=localStorage.getItem("bj-font");if(f){d.dataset.font=f}var s=localStorage.getItem("bj-fs");if(s){d.style.setProperty("--fs",s+"px")}}catch(e){}})()</script>
+</head>
+<body>
+<div class="watermark" aria-hidden="true"></div>
+<div class="hot" id="hot" aria-hidden="true"></div>
+<header class="site">
+<div class="hrow"><a class="pn prev" href="p06.html" title="第六章 石敢当">‹</a><button type="button" class="tb" id="side-toggle" aria-label="目录" aria-expanded="false">目录</button><a class="brand" href="index.html">半旧</a><span class="tag">写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="设置"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.9v1.7M8 12.4v1.7M1.9 8h1.7M12.4 8h1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><div class="trow"><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div><div class="trow"><span class="tcap">语速</span><button type="button" data-rate="0.8" title="慢">0.8</button><button type="button" data-rate="0.95" title="偏慢">0.95</button><button type="button" data-rate="1.1" title="偏快">1.1</button><button type="button" data-rate="1.3" title="快">1.3</button></div></div><a class="pn next" href="p08.html" title="第八章 闭门戏楼">›</a></div>
+<div class="hplay pctl" id="hplay" hidden><span class="pt" data-cur>0:00</span><span class="pbar" role="slider" tabindex="0" aria-label="播放进度"><i></i><b class="pdot"></b></span><span class="pt" data-all>0:00</span></div>
+</header>
+<main>
+<button type="button" class="side-tab" id="side-tab" aria-label="展开目录" aria-expanded="false">目录</button>
+<aside class="side" id="side" aria-label="章节目录">
+<div class="side-head"><span class="side-book">《半旧铜盘》</span><span class="side-sub">民国堪舆纪事</span></div>
+<ul class="side-toc">
+<li><a href="p01.html">第一章 这盘不作数</a></li>
+<li><a href="p02.html">第二章 灯下修盘</a></li>
+<li><a href="p03.html">第三章 先问水路</a></li>
+<li><a href="p04.html">第四章 一串老钱</a></li>
+<li><a href="p05.html">第五章 白虎抬头</a></li>
+<li><a href="p06.html">第六章 石敢当</a></li>
+<li><a href="p07.html">第七章 水口对表</a></li>
+<li><a href="p08.html">第八章 闭门戏楼</a></li>
+</ul>
+</aside>
+<div class="side-mask" id="side-mask" hidden></div>
+<h1 data-id="ch007">第七章 水口对表</h1>
+<h2>一</h2>
+<p data-p="1">旧书肆的柜台挨着门框。木面让茶水洇出几圈深印子。</p>
+<p data-p="2">沈砚秋把抄了一半的四至单子压在镇纸底下，伸手翻桌角那摞青布面儿的旧县志。</p>
+<p data-p="3">指腹擦过书脊，干透的浆糊渣簌簌往下掉。</p>
+<p data-p="4">他要找的是青果巷南边那段老河道。东下塘正与青果巷隔着这条河。</p>
+<p data-p="5">前日朱东家托他看的二手宅子就在东下塘，契纸写着「北至官河旧岸」。</p>
+<p data-p="6">如今岸边早填出半截碎石路，岸线退了两丈多。</p>
+<p data-p="7">不把早年的水道沿革翻出来，四至单子写不实。</p>
+<p data-p="8">「这几册河渠卷，刚才那位客官也在翻。」掌柜坐在高凳上，拿鸡毛掸子往里间靠窗的方桌一指，「先生要不急，等他抄完那几行？」</p>
+<p data-p="9">沈砚秋顺着掸子尖看过去。</p>
+<p data-p="10">窗下坐着个三十来岁的男人。深灰小洋装，剪裁合体，看着干练。</p>
+<p data-p="11">桌角搁着一顶呢子鸭舌帽。</p>
+<p data-p="12">他正同旁边的伙计笑着搭话，打听城里哪位老绅士新近分家、姨太太闹出的趣闻。</p>
+<p data-p="13">他手里握着一支削细的木杆铅笔，嘴里听着，笔尖在硬皮黑面小本子上顺手记两笔。</p>
+<p data-p="14">那支铅笔在纸面上沙沙走，一行行齐整。隔得远，看不清写的什么体。</p>
+<p data-p="15">沈砚秋没往前凑，只在门边站着，翻手里这册总目。</p>
+<p data-p="16">半盏茶功夫，窗下那人合上县志。</p>
+<p data-p="17">他双手端起来，放回桌面原处，书脊朝外对齐了，这才起身。</p>
+<p data-p="18">「这位先生可是也要看河渠志？」那人先开口。声音不高，尾音沉下去，带一点说不准哪里来的慢劲。「我抄完了。」</p>
+<p data-p="19">沈砚秋抬头看他一眼。举止比寻常跑书铺的读书人周正几分。</p>
+<p data-p="20">说话不急不抢，问完一句便停住，等对方接话。</p>
+<p data-p="21">「多谢。」沈砚秋走过去，接过那册蓝皮线装书。「借看几页青果巷南边那段水道。」</p>
+<p data-p="22">那人没立刻走。他把桌上的镇纸往沈砚秋手边推了半寸，方便压书页。</p>
+<p data-p="23">「青果巷南边那段河，志书上写得粗。」他顿了顿，目光落到沈砚秋放在一旁的皮尺筒上。「先生是做测绘的？」</p>
+<p data-p="24">「代写四至，混口饭吃。」沈砚秋把书翻到卷三，指节压住折角。「沈稼生。」</p>
+<p data-p="25">那人点点头，嘴角往上一提，露出一点克制的笑意。「原来是沈先生。鄙姓贺，单名一个茂字，叫我贺茂就好。」</p>
+<p data-p="26">他从西装内袋摸出一张素白名片，两指捏着边角递过来。</p>
+<p data-p="27">上面印着一行小楷：东亚地理研究所·民俗调查员 贺茂。</p>
+<p data-p="28">沈砚秋接过名片扫了一眼。</p>
+<p data-p="29">民国这几年，上海、南京各色学会与调查所多如牛毛。</p>
+<p data-p="30">挂着地理、民俗牌子跑各府州县收旧书的书呆子，他见得不少。</p>
+<p data-p="31">他只当是南边哪家学社派出来采风的。</p>
+<p data-p="32">「贺先生看地方志，也是为东下塘？」沈砚秋把名片夹进抄本里。</p>
+<p data-p="33">「做水系变迁的底稿。」贺茂说得坦然。「志书上只写顺治年间疏浚、道光年间淤塞。到底淤了多深、岸线退了多少，书上没有，总得去水口边走一趟。」</p>
+<p data-p="34">他停了一下，像刚想起什么，语气仍平。「沈先生若不嫌烦，一会儿去河边量界，可否容我跟着看一眼？我只看水口，不碍先生公事。」</p>
+<h2>二</h2>
+<p data-p="35">青果巷南边这条老河道隔开了东下塘。水口这会儿正退着潮。</p>
+<p data-p="36">青石驳岸露出一截绿滑滑的苔藓，水面上漂着几片烂菜叶。</p>
+<p data-p="37">沈砚秋蹲在石阶上，没急着抽皮尺。老周替他拎着装纸笔的布包，站在上头石阶口抽旱烟。</p>
+<p data-p="38">他先顺着岸线往西望。西边正是杨家那座闭着门的高戏楼，檐角斜斜压在半空里。</p>
+<p data-p="39">再往东看，河道拐了个浅弯。弯口太直，水走得急，留不住。</p>
+<p data-p="40">他心里已经有数。这地方水口不收，底下的湿气全往墙根里钻，宅子留不住气。</p>
+<p data-p="41">前日劝朱东家别急着买，一半是白虎方压着戏楼，另一半就是这条径直溜走的水道。</p>
+<p data-p="42">「沈先生看什么？」</p>
+<p data-p="43">贺茂站到了他斜后方两步远的地方。鸭舌帽已经戴回头上，帽檐压得不高不低。</p>
+<p data-p="44">他手里拎着个深棕色的帆布长袋，先冲石阶上的老周笑吟吟打了声招呼。</p>
+<p data-p="45">「大爷，西边那座杨氏戏楼，早年唱过哪几出名角？戏班散了以后，东家搬去了哪处？」</p>
+<p data-p="46">几句家常里短问得热络。老周被套得顺口答了两句。</p>
+<p data-p="47">贺茂这才蹲下身，解开帆布袋口，取出一副木头三脚架，又捧出一具包在绒布套里的黄铜水准仪。</p>
+<p data-p="48">「看水往哪边走。」沈砚秋站起身，拍掉袖口上的灰。他捏住皮尺筒外头露出的尺头往外一抽，叫老周帮着扯住一端。「贺先生带了西洋家伙？」</p>
+<p data-p="49">「老式东西，校个高差罢了。」贺茂把三脚架支在碎石地上。三条腿踩实了，才低头调水平泡。</p>
+<p data-p="50">他手指骨节修长，拧螺旋时一下是一下，绝不多转半圈。</p>
+<p data-p="51">沈砚秋拿皮尺量完岸边到墙根的丈数，退后两步，看着贺茂把目镜对准水口那截石阶。</p>
+<p data-p="52">「这一段，岸线太直。」沈砚秋等他直起腰才开口，「水到了这儿兜不住，一泻而过。」</p>
+<p data-p="53">贺茂没立刻应声。他从上衣口袋掏出那个硬皮黑面小本子，拿铅笔在纸上划了几道短线，又写了几个数字。</p>
+<p data-p="54">这才抬头看沈砚秋。</p>
+<p data-p="55">「兜不住，怎么讲？」</p>
+<p data-p="56">「水走直了，气就散。」沈砚秋指了指石阶底下被水冲出的一道深槽。「你看那槽，越冲越深。住在这岸边的人家，地基年年往下沉。屋里透着一股冷湿气，久住伤人。」</p>
+<p data-p="57">贺茂顺着他指的方向看去，盯了那道水痕十来息，又回头看自己本子上的数字。</p>
+<p data-p="58">「沈先生说得有道理。」他慢吞吞地说，手指点着小本子上的一行字。「我刚测过，这段石阶到西边戏楼墙根，地面比东边低七寸半。雨季涨水，全往西边低洼处灌。排水走不掉，可不就是又湿又沉。」</p>
+<p data-p="59">两人都没再说话。</p>
+<p data-p="60">河风从水面上掠过来，带着一股水腥气。</p>
+<p data-p="61">沈砚秋看着贺茂手里那个记满数字与符号的硬皮本子，心里动了一下。</p>
+<p data-p="62">这人量得极准，连七寸半的高差都报得出来。</p>
+<p data-p="63">可他只管高低排水，看不出西边那座高楼和这道直水口配在一起，把整条巷子的气全拽散了。</p>
+<p data-p="64">反过来，自己看得出气散，手里却拿不出低七寸半这样叫主顾没法辩驳的硬数。</p>
+<p data-p="65">「贺先生这本子，记完了？」沈砚秋收起皮尺，随口问一句。</p>
+<p data-p="66">「还差一笔。」贺茂合上铅笔帽，脸上仍是那副周到客气。「刚才忘了请教。这片老岸，本地人叫它东下塘水口，还是另有别的名目？」</p>
+<p data-p="67">「就叫东下塘水口。」沈砚秋说，「早年有过一座小石桥，塌了三十多年，桥名早没人记了。」</p>
+<p data-p="68">贺茂点点头，在笔记本角落又添了两笔。</p>
+<p data-p="69">沈砚秋眼尖，瞥见他写完地名，旁边另起一行画了个极小的三角符号，底下跟着一串旁人看不懂的缩写。</p>
+<p data-p="70">「多谢沈先生指点。」贺茂把本子收进怀里，弯腰收拾三脚架。「下回若还要翻府志，咱们或许还能碰上。」</p>
+<p data-p="71">「贺先生客气。」</p>
+<p data-p="72">沈砚秋拱了拱手，转身往巷口走。走出十来步，他回头看了一眼。</p>
+<p data-p="73">贺茂已经背起那个深棕色帆布袋，顺着东下塘石阶往西边杨氏戏楼的方向踱过去。步子不快，每走几十步便停下来看一眼墙根。</p>
+<hr>
+<p data-p="74"><em>——贺茂宗近</em></p>
+<p data-p="75">东下塘水口的高差，比县志上推算的还要低两寸。</p>
+<p data-p="76">他站在杨氏戏楼转角的阴影里，把帆布袋的带子往肩上提了提，重新掏出那个硬皮小本子。</p>
+<p data-p="77">纸页左上角，已经写好了刚才测得的水位、坡度与岸线退缩估算。</p>
+<p data-p="78">右下角那一块，用的是只有所里才看得懂的简写记法。</p>
+<p data-p="79">笔尖悬在纸面上停了一息。他想起刚才那个姓沈的测绘先生。</p>
+<p data-p="80">穿一件半旧青布衫，手里只拎着一根木头皮尺筒。</p>
+<p data-p="81">蹲在石阶上连看都没看仪器，只凭一双眼睛，就一口咬定水走直了留不住气。</p>
+<p data-p="82">这种人他在上海、苏州见过几个，大多是江湖上混饭吃的相地先生，一张嘴能把死水说活。</p>
+<p data-p="83">可这个沈稼生不一样。他不唬人，只说水冲深了槽、墙根透湿，话留了半截，连西边那座闭着门的戏楼提都没提。</p>
+<p data-p="84">贺茂用铅笔在「沈稼生」三个字底下画了一道轻横线，旁边注了一个问号。</p>
+<p data-p="85">地方志里找不到「水气散」这种词，仪器也量不出来。</p>
+<p data-p="86">可今天这水口底下，确实有东西跟图上对不上。</p>
+<p data-p="87">他合上本子，看了一眼戏楼紧闭的木门，转身顺着巷子往客栈的方向走去。</p><nav class="pager"><a class="pager-prev" href="p06.html" title="第六章 石敢当"><span class="pg-dir">‹ 上一章</span><span class="pg-title">第六章 石敢当</span></a><a class="pager-next" href="p08.html" title="第八章 闭门戏楼"><span class="pg-dir">下一章 ›</span><span class="pg-title">第八章 闭门戏楼</span></a></nav>
+<p class="upd">最后更新 2026-12-28</p>
+</main>
+<footer>
+<span>&copy; 《半旧铜盘》 · 半旧 · 2027</span>
+<span class="sig">写完了就放在这儿，看见的人自己拿走</span>
+</footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  var btns = document.querySelectorAll(".papers button");
+  function current() { return root.dataset.theme || (mq.matches ? "ye" : "paper"); }
+  function mark() {
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-set") === current();
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].addEventListener("click", function () {
+      var t = this.getAttribute("data-set");
+      root.dataset.theme = t;
+      try { localStorage.setItem("bj-theme", t); } catch (e) {}
+      mark();
+    });
+  }
+  mark();
+
+  var tbtn = document.getElementById("tbtn");
+  var tpane = document.getElementById("tpane");
+  var fbtns = tpane ? tpane.querySelectorAll("[data-font]") : [];
+
+  function markFont() {
+    var f = root.dataset.font || "song";
+    for (var i = 0; i < fbtns.length; i++) {
+      fbtns[i].setAttribute("aria-pressed", fbtns[i].getAttribute("data-font") === f ? "true" : "false");
+    }
+  }
+
+  function closePane() {
+    if (!tpane || tpane.hidden) return;
+    tpane.hidden = true;
+    tbtn.setAttribute("aria-expanded", "false");
+  }
+
+  if (tbtn && tpane) {
+    tbtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var open = tpane.hidden;
+      tpane.hidden = !open;
+      tbtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    tpane.addEventListener("click", function (ev) { ev.stopPropagation(); });
+    document.addEventListener("click", closePane);
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closePane(); });
+  }
+
+  for (var k = 0; k < fbtns.length; k++) {
+    fbtns[k].addEventListener("click", function () {
+      var f = this.getAttribute("data-font");
+      root.dataset.font = f;
+      try { localStorage.setItem("bj-font", f); } catch (e) {}
+      markFont();
+    });
+  }
+  markFont();
+
+  var FS_MIN = 15, FS_MAX = 22;
+  var fs = Math.round(parseFloat(getComputedStyle(document.body).fontSize)) || 18;
+  var steps = document.querySelectorAll("[data-step]");
+
+  function syncFs() {
+    for (var i = 0; i < steps.length; i++) {
+      var d = parseInt(steps[i].getAttribute("data-step"), 10);
+      steps[i].disabled = (d < 0 && fs <= FS_MIN) || (d > 0 && fs >= FS_MAX);
+    }
+  }
+
+  function setFs(v) {
+    fs = Math.min(FS_MAX, Math.max(FS_MIN, v));
+    root.style.setProperty("--fs", fs + "px");
+    try { localStorage.setItem("bj-fs", String(fs)); } catch (e) {}
+    syncFs();
+  }
+
+  for (var n = 0; n < steps.length; n++) {
+    steps[n].addEventListener("click", function () {
+      setFs(fs + parseInt(this.getAttribute("data-step"), 10));
+    });
+  }
+  syncFs();
+
+  /* 朗读：音色与语速 */
+  var BJ = window.BJ = window.BJ || { rate: 0.95, voice: "" };
+  try {
+    var rr = parseFloat(localStorage.getItem("bj-rate"));
+    if (rr > 0.4 && rr < 2.5) BJ.rate = rr;
+    var vv = localStorage.getItem("bj-voice");
+    if (vv) BJ.voice = vv;
+  } catch (e) {}
+
+  var rbtns = document.querySelectorAll("[data-rate]");
+
+  function markRate() {
+    for (var i = 0; i < rbtns.length; i++) {
+      var v = parseFloat(rbtns[i].getAttribute("data-rate"));
+      rbtns[i].setAttribute("aria-pressed", Math.abs(v - BJ.rate) < 0.001 ? "true" : "false");
+    }
+  }
+
+  for (var q = 0; q < rbtns.length; q++) {
+    rbtns[q].addEventListener("click", function () {
+      BJ.rate = parseFloat(this.getAttribute("data-rate"));
+      try { localStorage.setItem("bj-rate", String(BJ.rate)); } catch (e) {}
+      markRate();
+    });
+  }
+  markRate();
+
+  /* 顶栏：平时收起来；鼠标移到上沿、手指点上沿，调节栏就下来 */
+  var barEl = document.querySelector("header.site");
+  var hotEl = document.getElementById("hot");
+  var hideT = null;
+
+  function topPush() {
+    /* 停在页面顶上时，栏下来就把正文让开，别盖住标题；读到中间就直接浮在上面 */
+    var off = window.scrollY < 80;
+    if (off && barEl) {
+      var h = Math.round(barEl.getBoundingClientRect().height) + 8;
+      document.documentElement.style.setProperty("--hdr", h + "px");
+    }
+    document.body.classList.toggle("bar-push", off);
+  }
+
+  function openBar() {
+    document.body.classList.add("bar-open");
+    topPush();
+  }
+  function closeBar() {
+    if (document.body.classList.contains("dragging")) return;
+    if (tpane && !tpane.hidden) return;
+    document.body.classList.remove("bar-open");
+    document.body.classList.remove("bar-push");
+  }
+  function keep() { clearTimeout(hideT); openBar(); }
+  function later(ms) { clearTimeout(hideT); hideT = setTimeout(closeBar, ms); }
+
+  if (hotEl) {
+    hotEl.addEventListener("mouseenter", keep);
+    hotEl.addEventListener("mouseleave", function () {
+      if (!hideT) later(900);
+    });
+    hotEl.addEventListener("click", function () { keep(); later(4000); });
+  }
+  if (barEl) {
+    barEl.addEventListener("mouseenter", keep);
+    barEl.addEventListener("mouseleave", function () { later(1200); });
+    barEl.addEventListener("focusin", keep);
+  }
+  document.addEventListener("click", function (ev) {
+    if (!document.body.classList.contains("bar-open")) return;
+    if (barEl && barEl.contains(ev.target)) return;
+    if (hotEl && hotEl.contains(ev.target)) return;
+    if (tpane && !tpane.hidden) return;
+    closeBar();
+  }, true);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape") return;
+    if (!document.body.classList.contains("bar-open")) return;
+    if (tpane && !tpane.hidden) { closePane(); return; }
+    closeBar();
+  });
+  window.addEventListener("scroll", closeBar, { passive: true });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("speak");
+  if (!btn) return;
+
+  var ICON_PAUSE = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M5 4h2.3v8H5zM8.7 4H11v8H8.7z" fill="currentColor"/></svg>';
+  var ICON_SPEAK = btn.innerHTML;
+
+  var BJ = window.BJ = window.BJ || { rate: 0.95 };
+
+  /* 喇叭只放这一章预生成的录音；没有录音的章就不摆喇叭 */
+  var audio = document.querySelector("audio.bj");
+  if (!audio) { if (btn.parentNode) btn.parentNode.removeChild(btn); return; }
+
+  var marks = [];
+    var tag = document.getElementById("bj-marks");
+    if (tag) { try { marks = JSON.parse(tag.textContent).marks || []; } catch (e) { marks = []; } }
+
+    var byP = {};
+    var ps = document.querySelectorAll("main p[data-p]");
+    for (var i = 0; i < ps.length; i++) byP[ps[i].getAttribute("data-p")] = ps[i];
+
+    var bar = document.getElementById("hplay");
+    if (!bar) { if (btn.parentNode) btn.parentNode.removeChild(btn); return; }
+
+    var pfill = bar.querySelector(".pbar i");
+    var pdot = bar.querySelector(".pdot");
+    var pcur = bar.querySelector("[data-cur]");
+    var pall = bar.querySelector("[data-all]");
+    var ptrack = bar.querySelector(".pbar");
+
+    function mmss(t) {
+      t = Math.max(0, Math.floor(t || 0));
+      var m = Math.floor(t / 60), s = t - m * 60;
+      return m + ":" + (s < 10 ? "0" + s : "" + s);
+    }
+
+    function follow(el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < 90 || r.bottom > window.innerHeight - 110) {
+        try { el.scrollIntoView({ block: "center" }); }
+        catch (e) { el.scrollIntoView(); }
+      }
+    }
+
+    var cur = null;
+    var seen = false;
+    function setNow(p) {
+      if (cur === p) return;
+      if (cur && byP[cur]) byP[cur].classList.remove("now");
+      cur = p;
+      if (p && byP[p]) { byP[p].classList.add("now"); follow(byP[p]); }
+    }
+
+    function markAt(t) {
+      var lo = 0, hi = marks.length - 1, r = null;
+      while (lo <= hi) {
+        var mid = (lo + hi) >> 1;
+        if (marks[mid].t <= t) { r = marks[mid].p; lo = mid + 1; } else { hi = mid - 1; }
+      }
+      return r;
+    }
+
+    function paint() {
+      var d = audio.duration || 0;
+      pcur.textContent = mmss(audio.currentTime);
+      if (!d) return;
+      var k = audio.currentTime / d;
+      pall.textContent = mmss(d);
+      pfill.style.transform = "scaleX(" + k + ")";
+      pdot.style.left = (k * 100) + "%";
+      try { document.documentElement.style.setProperty("--pg", (k * 100) + "%"); } catch (e) {}
+      if (seen) setNow(markAt(audio.currentTime));
+    }
+
+    function isOn() { return !audio.paused && !audio.ended; }
+
+    function show(on) {
+      btn.innerHTML = on ? ICON_PAUSE : ICON_SPEAK;
+      btn.setAttribute("aria-label", on ? "暂停朗读" : "朗读正文");
+      document.body.classList.toggle("playing", on);
+      bar.hidden = false;
+    }
+
+    function toggle() {
+      if (isOn()) { audio.pause(); return; }
+      var d = audio.duration;
+      if (audio.currentTime > 0 && d && audio.currentTime > d - 0.3) audio.currentTime = 0;
+      audio.playbackRate = BJ.rate || 1;
+      var pr = audio.play();
+      if (pr && pr.catch) pr.catch(function () { show(false); });
+    }
+
+    btn.addEventListener("click", toggle);
+    audio.addEventListener("timeupdate", paint);
+    audio.addEventListener("loadedmetadata", function () { paint(); bar.hidden = false; });
+    audio.addEventListener("play", function () { seen = true; show(true); });
+    audio.addEventListener("pause", function () { if (!dragging) show(false); });
+    audio.addEventListener("ended", function () { show(false); setNow(null); });
+
+    /* 进度条：按住拖动可以改播放位置，松手回到原来的播放状态 */
+    var dragging = false, wasPlaying = false;
+
+    function seekTo(clientX) {
+      var d = audio.duration;
+      if (!d) return;
+      var r = ptrack.getBoundingClientRect();
+      var x = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+      audio.currentTime = x * d;
+      paint();
+    }
+
+    ptrack.addEventListener("pointerdown", function (ev) {
+      if (!audio.duration) return;
+      ev.preventDefault();
+      dragging = true;
+      wasPlaying = isOn();
+      if (wasPlaying) audio.pause();
+      document.body.classList.add("dragging");
+      try { ptrack.setPointerCapture(ev.pointerId); } catch (e) {}
+      seekTo(ev.clientX);
+    });
+
+    ptrack.addEventListener("pointermove", function (ev) {
+      if (dragging) seekTo(ev.clientX);
+    });
+
+    function endDrag(ev) {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove("dragging");
+      try { ptrack.releasePointerCapture(ev.pointerId); } catch (e) {}
+      if (wasPlaying) audio.play();
+    }
+
+    ptrack.addEventListener("pointerup", endDrag);
+    ptrack.addEventListener("pointercancel", endDrag);
+
+    ptrack.addEventListener("keydown", function (ev) {
+      var d = audio.duration;
+      if (!d) return;
+      if (ev.key === "ArrowLeft") {
+        audio.currentTime = Math.max(0, audio.currentTime - 5);
+      } else if (ev.key === "ArrowRight") {
+        audio.currentTime = Math.min(d, audio.currentTime + 5);
+      } else {
+        return;
+      }
+      ev.preventDefault();
+      paint();
+    });
+
+    var ask = document.getElementById("listen");
+    if (ask) {
+      var akey = "bj-listen:" + location.pathname;
+      var picked = null;
+      try { picked = localStorage.getItem(akey); } catch (e) {}
+      var askCap = function () {
+        var c = ask.querySelector("[data-lcap]");
+        var d2 = audio.duration;
+        if (c && d2) c.textContent = "这一章配了朗读，" + mmss(d2) + "，要不要现在听？";
+      };
+      if (!picked) { askCap(); ask.hidden = false; }
+      audio.addEventListener("loadedmetadata", askCap);
+      ask.addEventListener("click", function (ev) {
+        var t = ev.target;
+        while (t && t !== ask && !(t.getAttribute && t.getAttribute("data-listen"))) t = t.parentNode;
+        if (!t || !t.getAttribute) return;
+        var v = t.getAttribute("data-listen");
+        if (!v) return;
+        try { localStorage.setItem(akey, v); } catch (e) {}
+        ask.hidden = true;
+        if (v === "yes") toggle();
+      });
+    }
+
+    var rbs = document.querySelectorAll("[data-rate]");
+    audio.playbackRate = BJ.rate || 1;
+    for (var q = 0; q < rbs.length; q++) {
+      rbs[q].addEventListener("click", function () {
+        audio.playbackRate = parseFloat(this.getAttribute("data-rate")) || 1;
+      });
+    }
+
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && isOn()) audio.pause();
+    });
+
+    return;
+
+})();
+</script>
+<script>
+(function () {
+  var toggle = document.getElementById('side-toggle');
+  var tab = document.getElementById('side-tab');
+  var side = document.getElementById('side');
+  var mask = document.getElementById('side-mask');
+  if (!side) {
+    if (toggle) toggle.remove();
+    if (tab) tab.remove();
+    return;
+  }
+
+  function setOpen(open) {
+    document.body.classList.toggle('side-open', open);
+    [toggle, tab].forEach(function (b) {
+      if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    if (mask) mask.hidden = !open;
+  }
+  function open() { setOpen(true); }
+  function close() { setOpen(false); }
+  [toggle, tab].forEach(function (b) {
+    if (b) b.addEventListener('click', function () {
+      if (document.body.classList.contains('side-open')) close(); else open();
+    });
+  });
+  if (mask) mask.addEventListener('click', close);
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+  side.querySelectorAll('.side-toc a').forEach(function (a) {
+    a.addEventListener('click', close);
+  });
+
+  var here = location.pathname.split('/').pop() || 'index.html';
+  side.querySelectorAll('.side-toc a').forEach(function (a) {
+    if (a.getAttribute('href') === here) a.classList.add('active');
+  });
+})();
+</script>
+<script>
+(function () {
+  // 轻档防盗：禁右键、禁复制/剪切；不影响朗读、链接点击与字号字体
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('copy', function (e) { e.preventDefault(); });
+  document.addEventListener('cut', function (e) { e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

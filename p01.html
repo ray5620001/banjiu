@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>试写场 · 卷五 · 破戒 · 半旧</title>
-<meta name="description" content="一九四一年秋，滇黔交界。  雨停了两天，雾没散。  贺茂宗近蹲在木桩前。桩是新的，杉木削的，上头顶一块白漆木牌，牌上一个墨字：872。  他伸手把牌子上的泥抹掉">
+<title>第一章 这盘不作数 · 半旧</title>
+<meta name="description" content=" 一  雾是从前半夜起的，到天亮没散。  常州城外三十六里，鸡笼山。沈砚秋走在坡道上，肋下夹着一只铜盘罗经，背上一只皮尺筒。盘边磨得发亮，尺头从筒口露出半截，黄">
 <style>
 /* 纸色：米色纸（默认）· 月白 · 旧宣 · 墨夜 */
 :root,
@@ -203,12 +203,188 @@ main {
 
 body.bar-push main { padding-top: var(--hdr, 74px); }
 
+/* 侧边目录：默认收成左侧把手，展开为浮层，正文始终居中 */
+:root { --side-w: 15em; }
+
+#side-toggle { display: none; }
+
+/* 左侧常驻把手（可展开标记） */
+.side-tab {
+  position: fixed;
+  left: 0;
+  top: 38%;
+  z-index: 44;
+  width: 30px;
+  padding: 14px 0;
+  border: 1px solid var(--dotline);
+  border-left: 0;
+  border-radius: 0 3px 3px 0;
+  background: var(--paper);
+  color: var(--dim);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: .12em;
+  line-height: 1.6;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+}
+
+.side-tab:hover { color: var(--ink); border-color: var(--dim); }
+
+body.side-open .side-tab { display: none; }
+
+aside.side {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--side-w);
+  z-index: 46;
+  overflow-y: auto;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  padding: 26px 18px 40px;
+  transform: translateX(-100%);
+  transition: transform .22s ease;
+  box-shadow: 10px 0 30px rgba(0, 0, 0, .12);
+}
+
+body.side-open aside.side { transform: none; }
+
+.side-head {
+  padding-bottom: 1em;
+  margin-bottom: 1.2em;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: .05em;
+}
+
+.side-book { display: block; font-size: 1.02em; letter-spacing: .12em; }
+
+.side-sub {
+  display: block;
+  color: var(--dim);
+  font-size: .8em;
+  margin-top: .3em;
+  letter-spacing: .08em;
+}
+
+ul.side-toc { list-style: none; padding: 0; margin: 0; }
+
+ul.side-toc a {
+  display: block;
+  padding: .62em 0 .62em .8em;
+  border: 0;
+  color: var(--dim);
+  font-size: .93em;
+  line-height: 1.7;
+  letter-spacing: .03em;
+  border-left: 2px solid transparent;
+}
+
+ul.side-toc a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+ul.side-toc a.active {
+  color: var(--ink);
+  font-weight: 600;
+  border-left-color: var(--dim);
+}
+
+.side-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(0, 0, 0, .28);
+}
+
+.side-mask[hidden] { display: none; }
+
+/* 正文底部翻章 */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 34px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.pager a,
+.pager span.off {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 46%;
+  border: 0;
+  text-decoration: none;
+}
+
+.pager-next { text-align: right; margin-left: auto; }
+
+.pager .pg-dir {
+  color: var(--dim);
+  font-size: .8em;
+  letter-spacing: .12em;
+}
+
+.pager .pg-title {
+  color: var(--ink);
+  font-size: .98em;
+  line-height: 1.6;
+}
+
+.pager a:hover .pg-title {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+.pager span.off { opacity: .3; pointer-events: none; }
+
+/* 末章下一章：待续提示，不抹灰 */
+.pager span.pending { opacity: .75; }
+
+.pager span.pending .pg-dir { color: var(--dim); }
+
+.pager span.pending .pg-title { color: var(--dim); }
+
+/* 页底最后更新时间：小字、灰、居中 */
+.upd {
+  margin: 22px 0 0;
+  color: var(--dim);
+  font-size: .8em;
+  letter-spacing: .06em;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  #side-toggle { display: inline-flex; }
+  .side-tab { display: none; }
+}
+
 h1 {
   font-size: 1.3em;
   font-weight: 400;
   line-height: 1.7;
   margin: 1.3em 0 1em;
   letter-spacing: .05em;
+}
+
+/* 首页封面 */
+figure.cover {
+  margin: 0 0 1.6em;
+  text-align: center;
+}
+
+figure.cover img {
+  display: block;
+  width: min(100%, 21em);
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .16);
 }
 
 h1.lead {
@@ -334,9 +510,11 @@ footer {
   font-size: 12px;
   letter-spacing: .14em;
   display: flex;
-  justify-content: space-between;
-  gap: 1em;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  text-align: center;
 }
 
 footer .sig { letter-spacing: .08em; }
@@ -616,6 +794,33 @@ body.dragging .pdot {
 
 body.dragging { user-select: none; }
 
+/* 轻档防盗：正文禁选 + 水印溯源 */
+main, main h1, main h2, main p, main li, main figure, main aside {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.watermark {
+  position: fixed;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.watermark::before {
+  content: "半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》";
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-28deg);
+  white-space: pre;
+  font-size: 15px;
+  letter-spacing: .35em;
+  line-height: 3.6;
+  text-align: center;
+  color: var(--ink);
+  opacity: .05;
+}
+
 .listen {
   display: flex;
   align-items: center;
@@ -660,150 +865,95 @@ body.dragging { user-select: none; }
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("bj-theme");if(t){d.dataset.theme=t}var f=localStorage.getItem("bj-font");if(f){d.dataset.font=f}var s=localStorage.getItem("bj-fs");if(s){d.style.setProperty("--fs",s+"px")}}catch(e){}})()</script>
 </head>
 <body>
+<div class="watermark" aria-hidden="true"></div>
 <div class="hot" id="hot" aria-hidden="true"></div>
 <header class="site">
-<div class="hrow"><span class="pn off prev" title="这已经是第一章">‹</span><a class="brand" href="index.html">半旧</a><span class="tag">写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="设置"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.9v1.7M8 12.4v1.7M1.9 8h1.7M12.4 8h1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><div class="trow"><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div><div class="trow"><span class="tcap">语速</span><button type="button" data-rate="0.8" title="慢">0.8</button><button type="button" data-rate="0.95" title="偏慢">0.95</button><button type="button" data-rate="1.1" title="偏快">1.1</button><button type="button" data-rate="1.3" title="快">1.3</button></div></div><span class="pn off next" title="后面还没写">›</span></div>
+<div class="hrow"><a class="pn prev" href="index.html" title="返回首页">‹</a><button type="button" class="tb" id="side-toggle" aria-label="目录" aria-expanded="false">目录</button><a class="brand" href="index.html">半旧</a><span class="tag">写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="设置"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.9v1.7M8 12.4v1.7M1.9 8h1.7M12.4 8h1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><div class="trow"><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div><div class="trow"><span class="tcap">语速</span><button type="button" data-rate="0.8" title="慢">0.8</button><button type="button" data-rate="0.95" title="偏慢">0.95</button><button type="button" data-rate="1.1" title="偏快">1.1</button><button type="button" data-rate="1.3" title="快">1.3</button></div></div><a class="pn next" href="p02.html" title="第二章 灯下修盘">›</a></div>
 <div class="hplay pctl" id="hplay" hidden><span class="pt" data-cur>0:00</span><span class="pbar" role="slider" tabindex="0" aria-label="播放进度"><i></i><b class="pdot"></b></span><span class="pt" data-all>0:00</span></div>
 </header>
 <main>
-<h1>试写场 · 卷五 · 破戒</h1>
-<div class="listen" id="listen" hidden><span class="lcap" data-lcap>这一章配了朗读，要不要现在听？</span><button type="button" data-listen="yes">听</button><button type="button" data-listen="no">先自己看</button></div>
-<p data-p="1">一九四一年秋，滇黔交界。</p>
-<p data-p="2">雨停了两天，雾没散。</p>
-<p data-p="3">贺茂宗近蹲在木桩前。桩是新的，杉木削的，上头顶一块白漆木牌，牌上一个墨字：872。</p>
-<p data-p="4">他伸手把牌子上的泥抹掉，抹了两下，又抹第三下。手指擦过那个"8"的时候，他停了一停。</p>
-<p data-p="5">山风从背后过来，把雾推得歪了一下，又合上。</p>
-<p data-p="6">他起身，绕着桩走了一圈。走得很慢，脚尖先落地，试地的软硬。走到第三圈，他停住，回头看了一眼来路。</p>
-<p data-p="7">按他的算法，这里是艮位。可艮不该在这儿。</p>
-<p data-p="8">炮火把这道脊削平了。原来连着东边高地的山梁，现在断成两截，中间是一片新翻的黄土——像被谁的指甲硬掐掉一块。他量过，从断口到桩子，三百四十步。他自己四〇年在满洲量过的一条旧路，是三百四十一步。两个数几乎一样，地形却不一样。</p>
-<p data-p="9">他把皮包放在桩旁，打开。里面有一只黄铜小盘，一本脊背磨白的硬皮笔记。</p>
-<p data-p="10">他没有立刻取盘。</p>
-<p data-p="11">他先用日语低声说了一句什么，很轻，说完自己摇了头。然后改中文，问身后的人：</p>
-<p data-p="12">"这地方，原来叫什么？"</p>
-<p data-p="13">身后站着个四十来岁的男人，姓罗，本地的保长，左脸有一片麻。</p>
-<p data-p="14">"叫八七二。"罗保长说。</p>
-<p data-p="15">"八七二是标高。"</p>
-<p data-p="16">"那我就知道八七二。"</p>
-<p data-p="17">贺茂把笔记翻到"地名"那一栏。笔尖落下去，写了一个"8"，停住。</p>
-<p data-p="18">他把笔提起来，又落下去，还是没写。</p>
-<p data-p="19">"村里人呢？"</p>
-<p data-p="20">"走光了。去年炸过一回，今年又炸。剩下能走的，都往西边去了。"</p>
-<p data-p="21">"一个都不剩？"</p>
-<p data-p="22">罗保长想了想。</p>
-<p data-p="23">"坡上头还有一个。老太太，不肯走。"</p>
-<hr>
-<p data-p="24">坡不高，走上去是一段塌了的院墙。墙里头一口灶，塌了半边，上面摆着三只碗，碗里积着雨水，水面上浮着两片叶子。</p>
-<p data-p="25">老太太坐在灶边的小凳上，背对着坡口。头发全白，绾成很小的一个髻，一根黑木簪别着。靛蓝的褂子，肘上两块补丁，针脚很密。</p>
-<p data-p="26">贺茂在她侧后方站了一会儿，没立刻开口。他把笔记合上塞回包里，空着手过去。</p>
-<p data-p="27">他在她面前蹲下，让眼睛比她低一点。</p>
-<p data-p="28">"老人家。"</p>
-<p data-p="29">她抬眼看他。眼里没有惊，也没有怕。看了两秒，低下去。</p>
-<p data-p="30">"这地方，从前叫什么？"他问。</p>
-<p data-p="31">不答。</p>
-<p data-p="32">"这座山，叫什么名字？"</p>
-<p data-p="33">还是不答。</p>
-<p data-p="34">他等。雾从檐下漫进来，把裤脚打湿一片。</p>
-<p data-p="35">然后她开口了。</p>
-<p data-p="36">不是说话，是念。像念经，又不像。声音很低，字与字之间没有停顿，一遍，一遍，又一遍：</p>
-<p data-p="37">"老鹰嘴。老鹰嘴。老鹰嘴。"</p>
-<p data-p="38">贺茂没有动。</p>
-<p data-p="39">他听了三遍，才抬手，轻轻碰了一下她的袖口。</p>
-<p data-p="40">"老人家，老鹰嘴，是这座山吗？"</p>
-<p data-p="41">她不理他。只是念。</p>
-<p data-p="42">他站起身，退开两步，回身问罗保长：</p>
-<p data-p="43">"老鹰嘴，你听过没有？"</p>
-<p data-p="44">罗保长摇头："没听过。我们这儿，山都叫坡、叫坳、叫冲。"</p>
-<p data-p="45">"往东看。"贺茂抬手，"那块石头，探出去的。"</p>
-<p data-p="46">罗保长顺着他的手看。雾薄了一层，果然有一块石头从山嘴边探出来，青灰色，尖头朝下，像半张开的嘴。</p>
-<p data-p="47">"……像。"罗保长说，"是像个鹰嘴。"</p>
-<p data-p="48">贺茂收回手。</p>
-<p data-p="49">他站在原地，站了很久。久到罗保长以为他忘了自己在做什么。</p>
-<p data-p="50">他确实在想别的事。</p>
-<p data-p="51">七岁那年，师父教他的第一件事，不是结印，不是念祝词，是一句话：</p>
-<p data-p="52"><strong>名先于你。你只能借，不能给。</strong></p>
-<p data-p="53">说这话时，师父用指尖敲了三下桌子。三下，不快不慢。</p>
-<p data-p="54">从那以后，他做任何事之前都要先问名。问不到，他就退。退了三十年。</p>
-<p data-p="55">他不是没遇见过无名之物。遇见过。一律不碰，绕开走。同行笑他迂，他不辩。因为他知道——<strong>一旦自己开口命名，他就不是在借，他是在给；给的人不是术士，是神。</strong></p>
-<p data-p="56">他站在雾里，把这三十年想了一遍。</p>
-<p data-p="57">然后他回到桩边，坐下，打开皮包，取出那只黄铜小盘。</p>
-<p data-p="58">盘面刻着二十四山，字很小，被摩得很亮。他的手指在上面摸，摸到乾，摸到艮，摸到那一圈他一辈子没走错过的地方。</p>
-<p data-p="59">现在他摸不出艮在哪里。</p>
-<p data-p="60">不是因为地形改了。地形改了，可以重算。</p>
-<p data-p="61">是因为这个地方<strong>没有名</strong>了。</p>
-<p data-p="62">八七二不是名，是数。数是给纸看的，不是给地看的。地要有名字，才被叫；被叫，才应答；应答了，术才有落处。</p>
-<p data-p="63">他抬头看雾。</p>
-<p data-p="64">雾在动。不是被风推着横走的那种动，是从地底下往上冒的那种——一层一层，像有什么东西在土里呼气。</p>
-<p data-p="65">"罗保长。"</p>
-<p data-p="66">"在。"</p>
-<p data-p="67">"这山嘴底下，从前埋过人没有？"</p>
-<p data-p="68">罗保长愣了一下，嗓门低下去："埋过。老辈子说的。埋了多少，不知道。听说是逃荒的，也有说是兵。"</p>
-<p data-p="69">"有碑吗？"</p>
-<p data-p="70">"没有。那时候谁给立碑。"</p>
-<p data-p="71">贺茂点了点头。</p>
-<p data-p="72">他明白了。</p>
-<p data-p="73">这个名字没有消失。它退化了。它从这个地方，退到一个人的嘴里；从那一个人的嘴里，退成一个只有她自己在念的音。地方还在，名字还在，中间那条线断了。</p>
-<p data-p="74">他要做的不是找名字。名字找不到了。</p>
-<p data-p="75">他要做的，是把名字按回去。</p>
-<hr>
-<p data-p="76">他起身，走到老太太面前，第二次蹲下。</p>
-<p data-p="77">"老人家。"</p>
-<p data-p="78">她念："老鹰嘴。"</p>
-<p data-p="79">"是这座山吗？"</p>
-<p data-p="80">她念："老鹰嘴。"</p>
-<p data-p="81">他把手伸出去，掌心向上，摊在她面前，不动。</p>
-<p data-p="82">雾在他手背上凝成一层细水。</p>
-<p data-p="83">过了很久——久到他以为不会有了——她抬起手，往东指了一下。</p>
-<p data-p="84">那只手很轻，指尖抖着，指着那块探出去的石头。</p>
-<p data-p="85">他把手收回来，合上，像接住了什么。</p>
-<hr>
-<p data-p="86">他起身，对罗保长说：</p>
-<p data-p="87">"请你退后三十步。不管听见什么，不要过来。"</p>
-<p data-p="88">罗保长看看他，又看看老太太，退了。退到坡下，站住，回头看。</p>
-<p data-p="89">贺茂从怀里取出一张白纸。不是符纸，就是普通的白纸，边上带着裁切的毛。</p>
-<p data-p="90">他把纸铺在式盘上，从笔记夹层里抽出一支很短的铅笔。</p>
-<p data-p="91">笔尖落在纸上，他停了一停。</p>
-<p data-p="92">那一停很短。短到如果罗保长提着灯在跟前看，也未必看得出。</p>
-<p data-p="93">然后他写。</p>
-<p data-p="94">老。鹰。嘴。</p>
-<p data-p="95">三个字，一笔一笔，写得很慢，像刻。</p>
-<p data-p="96">写完，他把纸折起来，压在式盘底下。</p>
-<p data-p="97">然后他开口念。</p>
-<p data-p="98">念的是一段很老的祝词，声音不高，字音拖得很长。念到第二遍的中段，他停了一下。</p>
-<p data-p="99">停的时候没有抬头。手按在式盘上，指节泛白。</p>
-<p data-p="100">那一停，停了大约三个呼吸。</p>
-<p data-p="101">然后他继续念完。</p>
-<p data-p="102">念完最后一个音，他没有立刻动。</p>
-<p data-p="103">雾开始退。</p>
-<p data-p="104">不是一下子散开，是从最外一层开始，慢慢地、一层一层往山下退。退过那块鹰嘴石，退过断掉的山梁，退到坡下罗保长站的地方，绕开他，继续往下走。</p>
-<p data-p="105">山顶露出来了。</p>
-<p data-p="106">天是灰的。太阳没有出来。</p>
-<p data-p="107">贺茂蹲下去，把式盘掀开，抽出那张纸。</p>
-<p data-p="108">纸上的三个字，墨还没干透。</p>
-<p data-p="109">他看着那三个字，看了很久。久到墨干了。</p>
-<p data-p="110">然后他用中文说了一句话，声音很低，像说给自己听：</p>
-<p data-p="111"><strong>"我给它定了名。"</strong></p>
-<hr>
-<p data-p="112">坡下，罗保长探着头问："先生，成了？"</p>
-<p data-p="113">贺茂没有回答。</p>
-<p data-p="114">他把那张纸折成四折，塞进笔记的夹层里，合上，扣好。</p>
-<p data-p="115">站起来，拍了拍膝盖上的土。</p>
-<p data-p="116">雾已经退到很远的地方。整个山嘴露在灰天底下，那块石头还探着，尖头朝下。</p>
-<p data-p="117">他看了那块石头一眼。</p>
-<p data-p="118">然后背起皮包，往坡下走。</p>
-<p data-p="119">走到罗保长身边时，他停了一下：</p>
-<p data-p="120">"明天，你带我去见那几个往西走的人。"</p>
-<p data-p="121">"做啥？"</p>
-<p data-p="122">"问他们，"他说，"还记不记得这个地方原来的名字。"</p>
-<hr>
-<details class="note"><summary>二十四山</summary><div class="note-body"><p>罗盘内圈排二十四个字：十二地支，八个天干，加乾、坤、艮、巽四个角，合称二十四山。周天三百六十度分给二十四个字，一山十五度。</p>
-<p>字刻得很小，用久了被手指磨亮。老地师不看字，用指腹一个一个数过去——数的是位，不是字。摸到乾、摸到艮，是闭着眼也知道自己在第几山。</p>
-<p>所以他“摸不出艮”，不是字磨没了，也不是记错了。是脚下量的方位与盘上的刻度对不上：指头停在原来的地方，地已经不在了那儿。</p></div></details>
-<details class="note"><summary>艮</summary><div class="note-body"><p>八卦之一，方位在东北。</p>
-<p>形势派看地，先定方位，再谈形势。方位一错，“龙脉”“山环水抱”这些话就没有落点。他先算方位、再绕桩走圈量地，是这个次序——不是先看山像什么再倒推方位。</p></div></details><audio class="bj" preload="metadata" src="audio/p01.mp3"></audio>
-<script type="application/json" id="bj-marks">{"total": 696.01, "marks": [{"p": 1, "t": 0.0}, {"p": 2, "t": 3.5}, {"p": 3, "t": 6.58}, {"p": 4, "t": 16.27}, {"p": 5, "t": 25.95}, {"p": 6, "t": 31.03}, {"p": 7, "t": 43.82}, {"p": 8, "t": 49.52}, {"p": 9, "t": 76.17}, {"p": 10, "t": 84.96}, {"p": 11, "t": 87.57}, {"p": 12, "t": 96.29}, {"p": 13, "t": 99.73}, {"p": 14, "t": 106.61}, {"p": 15, "t": 111.22}, {"p": 16, "t": 113.99}, {"p": 17, "t": 117.02}, {"p": 18, "t": 123.66}, {"p": 19, "t": 127.88}, {"p": 20, "t": 130.21}, {"p": 21, "t": 139.9}, {"p": 22, "t": 142.45}, {"p": 23, "t": 144.77}, {"p": 24, "t": 149.84}, {"p": 25, "t": 162.57}, {"p": 26, "t": 177.0}, {"p": 27, "t": 185.79}, {"p": 28, "t": 190.08}, {"p": 29, "t": 192.22}, {"p": 30, "t": 199.84}, {"p": 31, "t": 205.24}, {"p": 32, "t": 206.98}, {"p": 33, "t": 210.54}, {"p": 34, "t": 212.6}, {"p": 35, "t": 217.96}, {"p": 36, "t": 220.4}, {"p": 37, "t": 231.0}, {"p": 38, "t": 237.68}, {"p": 39, "t": 239.98}, {"p": 40, "t": 245.06}, {"p": 41, "t": 249.46}, {"p": 42, "t": 252.78}, {"p": 43, "t": 256.74}, {"p": 44, "t": 260.35}, {"p": 45, "t": 269.04}, {"p": 46, "t": 276.78}, {"p": 47, "t": 287.5}, {"p": 48, "t": 293.92}, {"p": 49, "t": 296.22}, {"p": 50, "t": 302.95}, {"p": 51, "t": 305.87}, {"p": 52, "t": 312.35}, {"p": 53, "t": 317.14}, {"p": 54, "t": 324.25}, {"p": 55, "t": 333.04}, {"p": 56, "t": 351.6}, {"p": 57, "t": 355.67}, {"p": 58, "t": 361.8}, {"p": 59, "t": 374.36}, {"p": 60, "t": 377.45}, {"p": 61, "t": 382.17}, {"p": 62, "t": 385.48}, {"p": 63, "t": 398.32}, {"p": 64, "t": 400.67}, {"p": 65, "t": 411.48}, {"p": 66, "t": 413.62}, {"p": 67, "t": 415.57}, {"p": 68, "t": 419.97}, {"p": 69, "t": 434.96}, {"p": 70, "t": 437.1}, {"p": 71, "t": 441.7}, {"p": 72, "t": 444.14}, {"p": 73, "t": 446.14}, {"p": 74, "t": 463.06}, {"p": 75, "t": 467.76}, {"p": 76, "t": 471.3}, {"p": 77, "t": 475.69}, {"p": 78, "t": 477.83}, {"p": 79, "t": 481.82}, {"p": 80, "t": 484.54}, {"p": 81, "t": 488.53}, {"p": 82, "t": 493.85}, {"p": 83, "t": 497.51}, {"p": 84, "t": 503.7}, {"p": 85, "t": 508.99}, {"p": 86, "t": 513.3}, {"p": 87, "t": 515.89}, {"p": 88, "t": 521.73}, {"p": 89, "t": 529.64}, {"p": 90, "t": 538.21}, {"p": 91, "t": 544.32}, {"p": 92, "t": 547.89}, {"p": 93, "t": 554.92}, {"p": 94, "t": 557.04}, {"p": 95, "t": 561.4}, {"p": 96, "t": 566.0}, {"p": 97, "t": 570.36}, {"p": 98, "t": 572.89}, {"p": 99, "t": 582.4}, {"p": 100, "t": 588.01}, {"p": 101, "t": 591.6}, {"p": 102, "t": 594.38}, {"p": 103, "t": 598.09}, {"p": 104, "t": 600.2}, {"p": 105, "t": 615.66}, {"p": 106, "t": 618.08}, {"p": 107, "t": 622.05}, {"p": 108, "t": 626.56}, {"p": 109, "t": 630.17}, {"p": 110, "t": 635.89}, {"p": 111, "t": 642.03}, {"p": 112, "t": 645.04}, {"p": 113, "t": 650.83}, {"p": 114, "t": 653.29}, {"p": 115, "t": 659.57}, {"p": 116, "t": 663.07}, {"p": 117, "t": 671.48}, {"p": 118, "t": 674.33}, {"p": 119, "t": 677.85}, {"p": 120, "t": 681.23}, {"p": 121, "t": 685.97}, {"p": 122, "t": 688.28}]}</script>
+<button type="button" class="side-tab" id="side-tab" aria-label="展开目录" aria-expanded="false">目录</button>
+<aside class="side" id="side" aria-label="章节目录">
+<div class="side-head"><span class="side-book">《半旧铜盘》</span><span class="side-sub">民国堪舆纪事</span></div>
+<ul class="side-toc">
+<li><a href="p01.html">第一章 这盘不作数</a></li>
+<li><a href="p02.html">第二章 灯下修盘</a></li>
+<li><a href="p03.html">第三章 先问水路</a></li>
+<li><a href="p04.html">第四章 一串老钱</a></li>
+<li><a href="p05.html">第五章 白虎抬头</a></li>
+<li><a href="p06.html">第六章 石敢当</a></li>
+<li><a href="p07.html">第七章 水口对表</a></li>
+<li><a href="p08.html">第八章 闭门戏楼</a></li>
+</ul>
+</aside>
+<div class="side-mask" id="side-mask" hidden></div>
+<h1 data-id="ch001">第一章 这盘不作数</h1>
+<h2>一</h2>
+<p data-p="1">雾是从前半夜起的，到天亮没散。</p>
+<p data-p="2">常州城外三十六里，鸡笼山。沈砚秋走在坡道上，肋下夹着一只铜盘罗经，背上一只皮尺筒。盘边磨得发亮，尺头从筒口露出半截，黄铜的，叫雾打得发暗。</p>
+<p data-p="3">引路的挑夫在前头，挑一副空担，扁担压得吱呀响。走了一程，回头看他落在后头。</p>
+<p data-p="4">「沈先生，」挑夫说，「前头就是了。司令老爷在山上等着呢。」</p>
+<p data-p="5">沈砚秋「嗯」了一声，脚下没快。</p>
+<p data-p="6">坡道湿。草根从土缝里翘出来，一踩一滑。他空着的那只手扶了一把旁边的杉树，树皮涩，沾了一手细水珠。</p>
+<p data-p="7">罗经他没挂在腰上。贴着肋下，手护着。</p>
+<h2>二</h2>
+<p data-p="8">坟地在半坡一块平处。</p>
+<p data-p="9">他到时，伞先看见。一把黑布伞撑在树底下，伞下站个瘦子，穿长衫，手里捏着一叠纸条。再过去两步，两个兵靠着枪站着。金井已经开了，土翻在四周，黄的，湿的。</p>
+<p data-p="10">老地师已经在那儿。年纪大了，灰布袍，布鞋，鞋上沾的土没拍。他看见沈砚秋过来，抬了抬下巴，算是招呼。</p>
+<p data-p="11">瘦子把纸条换了只手，迎上半步：「沈先生？路上辛苦。」</p>
+<p data-p="12">「不辛苦。」沈砚秋把罗经从肋下取出来。</p>
+<p data-p="13">「先生先看？」瘦子往金井那边让了让，「我们这位老先生，已经看过一回了，说是吉壤。」</p>
+<p data-p="14">老地师捋了捋胡子，没说话，脸上那点笑压不住。</p>
+<p data-p="15">沈砚秋没接话。他走到金井边上，蹲下了。</p>
+<h2>三</h2>
+<p data-p="16">他蹲下来，先不看山。</p>
+<p data-p="17">铜盘平放在掌心，两只手扶着盘沿，等针。天池里那根针转得慢，一圈，又一圈。他等得比该等的久。</p>
+<p data-p="18">旁边瘦子咳了一声。</p>
+<p data-p="19">「先生这盘，」瘦子说，「怎么还不转完？」</p>
+<p data-p="20">「等它停。」沈砚秋说。</p>
+<p data-p="21">针终于停了。</p>
+<p data-p="22">他这才抬眼看去。前头一道低冈，坡不陡，覆着杂树；两边各一道水，贴着冈脚绕了个弯。老地师在旁边早把话备好了：山环水抱，穴在气聚之处，是块吉壤。</p>
+<p data-p="23">沈砚秋低下头，拧外盘。</p>
+<p data-p="24">盘上七十二格，一格五度。他拧得慢，一格一格对过去。针尖压在格边上，没压格心。</p>
+<p data-p="25">他盯着看了一会儿，把盘收了。</p>
+<h2>四</h2>
+<p data-p="26">「怎么样，先生？」瘦子问。</p>
+<p data-p="27">风从坡下上来，把伞面吹得一晃。</p>
+<p data-p="28">「这盘不作数了。」沈砚秋说。</p>
+<p data-p="29">瘦子脸上的笑顿了一下：「先生说什么？」</p>
+<p data-p="30">「这盘不作数。」他把罗经揣回怀里，「兼过了三度，往上去。」</p>
+<p data-p="31">老地师在旁边笑出了声：「这位先生，盘还没看清吧。这地，我一上来就看明白了。」</p>
+<p data-p="32">沈砚秋看了他一眼，没辩。</p>
+<p data-p="33">瘦子把那叠纸条捏紧了些：「先生，司令老爷请您来，是要个准话。吉，还是不吉？」</p>
+<p data-p="34">「我没说不吉。」沈砚秋道，「我说这盘不作数。」</p>
+<p data-p="35">「那到底 ——」</p>
+<p data-p="36">「作数的话，」他停了一下，「我得再看。看不全，我不敢说。」</p>
+<p data-p="37">瘦子等了等，以为他还有下文。没有。</p>
+<p data-p="38">老地师哼了一声，拍了拍手上的土，往瘦子这边凑了半步：「我说句直话。地是死的，人是活的。先生既然看不出，别耽误司令老爷的事。」</p>
+<p data-p="39">沈砚秋没接这句。他站起来，把皮尺筒往上提了提。</p>
+<h2>五</h2>
+<p data-p="40">赏钱没给。</p>
+<p data-p="41">下坡的路挑夫前头走，沈砚秋在后。两个兵没送，伞也收了。瘦子跟到路口，站住。</p>
+<p data-p="42">「先生这趟，」瘦子说，语气客气，「对不住。」</p>
+<p data-p="43">「不妨事。」</p>
+<p data-p="44">「司令老爷的意思，」瘦子顿了顿，「先生要是肯再看一眼，封仪照旧。」</p>
+<p data-p="45">「我看过了。」沈砚秋说，「这盘不作数。」</p>
+<p data-p="46">瘦子没再劝。他站在雾里，看着沈砚秋往坡下走。</p>
+<p data-p="47">走出十几步，身后又脚步声追上来。是瘦子。</p>
+<p data-p="48">「先生留一步。」</p>
+<p data-p="49">沈砚秋站住，回身。</p>
+<p data-p="50">瘦子在几步外站定，把伞换了只手。雾把他的脸糊得有点淡。</p>
+<p data-p="51">「司令让我问先生一句。」他说。</p>
+<p data-p="52">「你问。」</p>
+<p data-p="53">「先生看的，」瘦子道，「究竟是山，还是针？」</p>
+<p data-p="54">沈砚秋没立刻答。</p>
+<p data-p="55">风从坡下往上漫，湿土味、杉树叶味，一阵一阵。他右手在袖里攥了一下，又松开。</p>
+<p data-p="56">「回他，」他说，「我看的是地。」</p>
+<p data-p="57">说完他转身，接着往下走。瘦子没再追。</p><nav class="pager"><span class="pager-prev off"><span class="pg-dir">‹ 上一章</span><span class="pg-title">—</span></span><a class="pager-next" href="p02.html" title="第二章 灯下修盘"><span class="pg-dir">下一章 ›</span><span class="pg-title">第二章 灯下修盘</span></a></nav>
+<p class="upd">最后更新 2026-12-28</p>
 </main>
 <footer>
-<span>&copy; 半旧 · 2026</span>
+<span>&copy; 《半旧铜盘》 · 半旧 · 2027</span>
 <span class="sig">写完了就放在这儿，看见的人自己拿走</span>
 </footer>
 <script>
@@ -1165,6 +1315,54 @@ body.dragging { user-select: none; }
 
     return;
 
+})();
+</script>
+<script>
+(function () {
+  var toggle = document.getElementById('side-toggle');
+  var tab = document.getElementById('side-tab');
+  var side = document.getElementById('side');
+  var mask = document.getElementById('side-mask');
+  if (!side) {
+    if (toggle) toggle.remove();
+    if (tab) tab.remove();
+    return;
+  }
+
+  function setOpen(open) {
+    document.body.classList.toggle('side-open', open);
+    [toggle, tab].forEach(function (b) {
+      if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    if (mask) mask.hidden = !open;
+  }
+  function open() { setOpen(true); }
+  function close() { setOpen(false); }
+  [toggle, tab].forEach(function (b) {
+    if (b) b.addEventListener('click', function () {
+      if (document.body.classList.contains('side-open')) close(); else open();
+    });
+  });
+  if (mask) mask.addEventListener('click', close);
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+  side.querySelectorAll('.side-toc a').forEach(function (a) {
+    a.addEventListener('click', close);
+  });
+
+  var here = location.pathname.split('/').pop() || 'index.html';
+  side.querySelectorAll('.side-toc a').forEach(function (a) {
+    if (a.getAttribute('href') === here) a.classList.add('active');
+  });
+})();
+</script>
+<script>
+(function () {
+  // 轻档防盗：禁右键、禁复制/剪切；不影响朗读、链接点击与字号字体
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('copy', function (e) { e.preventDefault(); });
+  document.addEventListener('cut', function (e) { e.preventDefault(); });
 })();
 </script>
 </body>

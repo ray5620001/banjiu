@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>半旧</title>
-<meta name="description" content="半旧写字的地方">
+<title>半旧铜盘 · 民国堪舆纪事</title>
+<meta name="description" content="《半旧铜盘》·民国堪舆纪事，半旧著">
 <style>
 /* 纸色：米色纸（默认）· 月白 · 旧宣 · 墨夜 */
 :root,
@@ -201,7 +201,170 @@ main {
   transition: padding-top .22s ease;
 }
 
+[hidden] { display: none !important; }
+
 body.bar-push main { padding-top: var(--hdr, 74px); }
+
+/* 侧边目录：默认收成左侧把手，展开为浮层，正文始终居中 */
+:root { --side-w: 15em; }
+
+#side-toggle { display: none; }
+
+/* 左侧常驻把手（可展开标记） */
+.side-tab {
+  position: fixed;
+  left: 0;
+  top: 38%;
+  z-index: 44;
+  width: 30px;
+  padding: 14px 0;
+  border: 1px solid var(--dotline);
+  border-left: 0;
+  border-radius: 0 3px 3px 0;
+  background: var(--paper);
+  color: var(--dim);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: .12em;
+  line-height: 1.6;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+}
+
+.side-tab:hover { color: var(--ink); border-color: var(--dim); }
+
+body.side-open .side-tab { display: none; }
+
+aside.side {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--side-w);
+  z-index: 46;
+  overflow-y: auto;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  padding: 26px 18px 40px;
+  transform: translateX(-100%);
+  transition: transform .22s ease;
+  box-shadow: 10px 0 30px rgba(0, 0, 0, .12);
+}
+
+body.side-open aside.side { transform: none; }
+
+.side-head {
+  padding-bottom: 1em;
+  margin-bottom: 1.2em;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: .05em;
+}
+
+.side-book { display: block; font-size: 1.02em; letter-spacing: .12em; }
+
+.side-sub {
+  display: block;
+  color: var(--dim);
+  font-size: .8em;
+  margin-top: .3em;
+  letter-spacing: .08em;
+}
+
+ul.side-toc { list-style: none; padding: 0; margin: 0; }
+
+ul.side-toc a {
+  display: block;
+  padding: .62em 0 .62em .8em;
+  border: 0;
+  color: var(--dim);
+  font-size: .93em;
+  line-height: 1.7;
+  letter-spacing: .03em;
+  border-left: 2px solid transparent;
+}
+
+ul.side-toc a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+ul.side-toc a.active {
+  color: var(--ink);
+  font-weight: 600;
+  border-left-color: var(--dim);
+}
+
+.side-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(0, 0, 0, .28);
+}
+
+.side-mask[hidden] { display: none; }
+
+/* 正文底部翻章 */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 34px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.pager a,
+.pager span.off {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 46%;
+  border: 0;
+  text-decoration: none;
+}
+
+.pager-next { text-align: right; margin-left: auto; }
+
+.pager .pg-dir {
+  color: var(--dim);
+  font-size: .8em;
+  letter-spacing: .12em;
+}
+
+.pager .pg-title {
+  color: var(--ink);
+  font-size: .98em;
+  line-height: 1.6;
+}
+
+.pager a:hover .pg-title {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+.pager span.off { opacity: .3; pointer-events: none; }
+
+/* 末章下一章：待续提示，不抹灰 */
+.pager span.pending { opacity: .75; }
+
+.pager span.pending .pg-dir { color: var(--dim); }
+
+.pager span.pending .pg-title { color: var(--dim); }
+
+/* 页底最后更新时间：小字、灰、居中 */
+.upd {
+  margin: 22px 0 0;
+  color: var(--dim);
+  font-size: .8em;
+  letter-spacing: .06em;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  #side-toggle { display: inline-flex; }
+  .side-tab { display: none; }
+}
 
 h1 {
   font-size: 1.3em;
@@ -209,6 +372,63 @@ h1 {
   line-height: 1.7;
   margin: 1.3em 0 1em;
   letter-spacing: .05em;
+}
+
+/* 首页封面 */
+figure.cover {
+  margin: 0;
+  text-align: center;
+}
+
+figure.cover img {
+  display: block;
+  width: min(100%, 19em);
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .16);
+}
+
+/* 封面视图：满屏居中，首页只放一张封面 */
+.view-cover {
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4em;
+}
+
+.cover-link {
+  display: block;
+  border: 0;
+  cursor: pointer;
+}
+
+.cover-link:hover { border: 0; }
+
+.cover-link figure.cover img {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.cover-link:hover figure.cover img {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .22);
+}
+
+.cover-hint {
+  margin: 0;
+  color: var(--dim);
+  font-size: .82em;
+  letter-spacing: .14em;
+}
+
+.toc-title {
+  font-size: 1.5em;
+  font-weight: 400;
+  letter-spacing: .3em;
+  margin: .4em 0 1.4em;
+  text-align: center;
 }
 
 h1.lead {
@@ -334,9 +554,11 @@ footer {
   font-size: 12px;
   letter-spacing: .14em;
   display: flex;
-  justify-content: space-between;
-  gap: 1em;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  text-align: center;
 }
 
 footer .sig { letter-spacing: .08em; }
@@ -508,6 +730,7 @@ code {
 @media (max-width: 520px) {
   header.site .hrow .tag { display: none; }
   header.site .hrow { letter-spacing: .12em; }
+  .toc-title { font-size: 1.3em; }
 }
 
 /* 没手动挑过纸色的人：跟随系统 */
@@ -616,6 +839,33 @@ body.dragging .pdot {
 
 body.dragging { user-select: none; }
 
+/* 轻档防盗：正文禁选 + 水印溯源 */
+main, main h1, main h2, main p, main li, main figure, main aside {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.watermark {
+  position: fixed;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.watermark::before {
+  content: "半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》\A 半旧 · 《半旧铜盘》";
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-28deg);
+  white-space: pre;
+  font-size: 15px;
+  letter-spacing: .35em;
+  line-height: 3.6;
+  text-align: center;
+  color: var(--ink);
+  opacity: .05;
+}
+
 .listen {
   display: flex;
   align-items: center;
@@ -659,23 +909,54 @@ body.dragging { user-select: none; }
 </style>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("bj-theme");if(t){d.dataset.theme=t}var f=localStorage.getItem("bj-font");if(f){d.dataset.font=f}var s=localStorage.getItem("bj-fs");if(s){d.style.setProperty("--fs",s+"px")}}catch(e){}})()</script>
 </head>
-<body>
+<body class="home">
+<div class="watermark" aria-hidden="true"></div>
 <div class="hot" id="hot" aria-hidden="true"></div>
 <header class="site">
-<div class="hrow"><a class="brand" href="index.html">半旧</a><span class="tag">写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="设置"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.9v1.7M8 12.4v1.7M1.9 8h1.7M12.4 8h1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><div class="trow"><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div><div class="trow"><span class="tcap">语速</span><button type="button" data-rate="0.8" title="慢">0.8</button><button type="button" data-rate="0.95" title="偏慢">0.95</button><button type="button" data-rate="1.1" title="偏快">1.1</button><button type="button" data-rate="1.3" title="快">1.3</button></div></div></div>
+<div class="hrow"><button type="button" class="tb" id="side-toggle" aria-label="目录" aria-expanded="false">目录</button><a class="brand" href="index.html">半旧</a><span class="tag">写字的地方</span><span class="papers" role="group" aria-label="换纸色"><button type="button" data-set="paper" aria-label="米色纸" title="米色纸"></button><button type="button" data-set="bai" aria-label="月白" title="月白"></button><button type="button" data-set="xuan" aria-label="旧宣" title="旧宣"></button><button type="button" data-set="ye" aria-label="墨夜" title="墨夜"></button></span><span class="type"><button type="button" class="tb" id="speak" title="朗读" aria-label="朗读正文"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M3 6.2h2.2L8 3.6v8.8L5.2 9.8H3z" fill="currentColor"/><path d="M10.6 6.4a2.4 2.4 0 0 1 0 3.2M12.3 4.9a4.8 4.8 0 0 1 0 6.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></button><button type="button" class="tb" id="tbtn" aria-expanded="false" aria-controls="tpane" title="设置"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.9v1.7M8 12.4v1.7M1.9 8h1.7M12.4 8h1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button><button type="button" class="tb" data-step="-1" title="字小一点" aria-label="字小一点">A-</button><button type="button" class="tb" data-step="1" title="字大一点" aria-label="字大一点">A+</button></span><div class="tpane" id="tpane" hidden><div class="trow"><span class="tcap">字体</span><button type="button" data-font="song" title="宋体">宋</button><button type="button" data-font="kai" title="楷体">楷</button><button type="button" data-font="hei" title="黑体">黑</button><button type="button" data-font="fang" title="仿宋">仿</button></div><div class="trow"><span class="tcap">语速</span><button type="button" data-rate="0.8" title="慢">0.8</button><button type="button" data-rate="0.95" title="偏慢">0.95</button><button type="button" data-rate="1.1" title="偏快">1.1</button><button type="button" data-rate="1.3" title="快">1.3</button></div></div></div>
 <div class="hplay pctl" id="hplay" hidden><span class="pt" data-cur>0:00</span><span class="pbar" role="slider" tabindex="0" aria-label="播放进度"><i></i><b class="pdot"></b></span><span class="pt" data-all>0:00</span></div>
 </header>
 <main>
-<h1 class="lead">半旧</h1>
-<p class="lead-sub">民国，风水，一桩一桩的坟。写完了再放上来。</p>
+<section id="view-cover" class="view view-cover">
+<a class="cover-link" href="#/toc" aria-label="点击封面进入目录">
+<figure class="cover"><img src="images/cover.jpg" alt="《半旧铜盘》封面"></figure>
+</a>
+<p class="cover-hint">点击封面，进入目录</p>
+</section>
+<section id="view-toc" class="view" hidden>
+<h1 class="toc-title">目录</h1>
 <ul class="toc">
-<li><a href="p01.html">试写场 · 卷五 · 破戒</a></li>
+<li><a href="p01.html">第一章 这盘不作数</a></li>
+<li><a href="p02.html">第二章 灯下修盘</a></li>
+<li><a href="p03.html">第三章 先问水路</a></li>
+<li><a href="p04.html">第四章 一串老钱</a></li>
+<li><a href="p05.html">第五章 白虎抬头</a></li>
+<li><a href="p06.html">第六章 石敢当</a></li>
+<li><a href="p07.html">第七章 水口对表</a></li>
+<li><a href="p08.html">第八章 闭门戏楼</a></li>
 </ul>
-<p class="memo">目前只放了一个试写场，先看看文风。往后写完，慢慢放上来。</p></main>
+<p class="memo">民国，风水，一桩一桩的坟。写完一章，放一章。</p>
+</section>
+</main>
 <footer>
-<span>&copy; 半旧 · 2026</span>
+<span>&copy; 《半旧铜盘》 · 半旧 · 2027</span>
 <span class="sig">写完了就放在这儿，看见的人自己拿走</span>
 </footer>
+<script>
+(function () {
+  var cover = document.getElementById('view-cover');
+  var toc = document.getElementById('view-toc');
+  if (!cover || !toc) return;
+  function render() {
+    var showToc = location.hash === '#/toc';
+    cover.hidden = showToc;
+    toc.hidden = !showToc;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
 <script>
 (function () {
   var root = document.documentElement;
@@ -1035,6 +1316,54 @@ body.dragging { user-select: none; }
 
     return;
 
+})();
+</script>
+<script>
+(function () {
+  var toggle = document.getElementById('side-toggle');
+  var tab = document.getElementById('side-tab');
+  var side = document.getElementById('side');
+  var mask = document.getElementById('side-mask');
+  if (!side) {
+    if (toggle) toggle.remove();
+    if (tab) tab.remove();
+    return;
+  }
+
+  function setOpen(open) {
+    document.body.classList.toggle('side-open', open);
+    [toggle, tab].forEach(function (b) {
+      if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    if (mask) mask.hidden = !open;
+  }
+  function open() { setOpen(true); }
+  function close() { setOpen(false); }
+  [toggle, tab].forEach(function (b) {
+    if (b) b.addEventListener('click', function () {
+      if (document.body.classList.contains('side-open')) close(); else open();
+    });
+  });
+  if (mask) mask.addEventListener('click', close);
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+  side.querySelectorAll('.side-toc a').forEach(function (a) {
+    a.addEventListener('click', close);
+  });
+
+  var here = location.pathname.split('/').pop() || 'index.html';
+  side.querySelectorAll('.side-toc a').forEach(function (a) {
+    if (a.getAttribute('href') === here) a.classList.add('active');
+  });
+})();
+</script>
+<script>
+(function () {
+  // 轻档防盗：禁右键、禁复制/剪切；不影响朗读、链接点击与字号字体
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('copy', function (e) { e.preventDefault(); });
+  document.addEventListener('cut', function (e) { e.preventDefault(); });
 })();
 </script>
 </body>
