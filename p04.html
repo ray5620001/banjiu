@@ -357,6 +357,34 @@ ul.side-toc a.active {
 
 .pager span.off { opacity: .3; pointer-events: none; }
 
+/* 第一章页底：封面小图代替「上一章」，点图回封面首页 */
+.pager a.pager-cover {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  max-width: 64%;
+}
+
+.pager .pg-cover {
+  display: block;
+  width: auto;
+  height: 84px;
+  border-radius: 2px;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, .28);
+}
+
+.pager .pg-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+@media (max-width: 520px) {
+  .pager .pg-cover { height: 64px; }
+  .pager a.pager-cover { max-width: 72%; }
+}
+
 /* 末章下一章：待续提示，不抹灰 */
 .pager span.pending { opacity: .75; }
 
