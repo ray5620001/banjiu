@@ -416,6 +416,25 @@ figure.cover img {
   letter-spacing: .14em;
 }
 
+.toc-book {
+  display: block;
+  margin: 0 0 .2em;
+  text-align: center;
+  font-size: 1.9em;
+  font-weight: 400;
+  letter-spacing: .18em;
+  color: var(--ink);
+  text-decoration: none;
+  border: 0;
+}
+
+.toc-book:hover {
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .34em;
+}
+
 .toc-title {
   font-size: 1.5em;
   font-weight: 400;
@@ -725,6 +744,7 @@ code {
 @media (max-width: 520px) {
   header.site .hrow .tag { display: none; }
   header.site .hrow { letter-spacing: .12em; }
+  .toc-book { font-size: 1.55em; }
   .toc-title { font-size: 1.3em; }
 }
 
@@ -918,6 +938,7 @@ main, main h1, main h2, main p, main li, main figure, main aside {
 <p class="cover-hint">点击封面，进入目录</p>
 </section>
 <section id="view-toc" class="view" hidden>
+<a class="toc-book" href="#/" aria-label="回到封面首页">半旧铜盘</a>
 <h1 class="toc-title">目录</h1>
 <ul class="toc">
 <li><a href="p01.html">第一章 这盘不作数</a></li>

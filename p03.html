@@ -416,6 +416,25 @@ figure.cover img {
   letter-spacing: .14em;
 }
 
+.toc-book {
+  display: block;
+  margin: 0 0 .2em;
+  text-align: center;
+  font-size: 1.9em;
+  font-weight: 400;
+  letter-spacing: .18em;
+  color: var(--ink);
+  text-decoration: none;
+  border: 0;
+}
+
+.toc-book:hover {
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .34em;
+}
+
 .toc-title {
   font-size: 1.5em;
   font-weight: 400;
@@ -725,6 +744,7 @@ code {
 @media (max-width: 520px) {
   header.site .hrow .tag { display: none; }
   header.site .hrow { letter-spacing: .12em; }
+  .toc-book { font-size: 1.55em; }
   .toc-title { font-size: 1.3em; }
 }
 
