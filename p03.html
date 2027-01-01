@@ -258,7 +258,21 @@ body.side-open aside.side { transform: none; }
   letter-spacing: .05em;
 }
 
-.side-book { display: block; font-size: 1.02em; letter-spacing: .12em; }
+.side-book {
+  display: block;
+  font-size: 1.02em;
+  letter-spacing: .12em;
+  color: var(--ink);
+  text-decoration: none;
+  border: 0;
+}
+
+.side-book:hover {
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+}
 
 .side-sub {
   display: block;
@@ -933,7 +947,7 @@ main, main h1, main h2, main p, main li, main figure, main aside {
 <main>
 <button type="button" class="side-tab" id="side-tab" aria-label="展开目录" aria-expanded="false">目录</button>
 <aside class="side" id="side" aria-label="章节目录">
-<div class="side-head"><span class="side-book">《半旧铜盘》</span><span class="side-sub">民国堪舆纪事</span></div>
+<div class="side-head"><a class="side-book" href="index.html" title="回到封面首页">《半旧铜盘》</a><span class="side-sub">民国堪舆纪事</span></div>
 <ul class="side-toc">
 <li><a href="p01.html">第一章 这盘不作数</a></li>
 <li><a href="p02.html">第二章 灯下修盘</a></li>

@@ -258,7 +258,21 @@ body.side-open aside.side { transform: none; }
   letter-spacing: .05em;
 }
 
-.side-book { display: block; font-size: 1.02em; letter-spacing: .12em; }
+.side-book {
+  display: block;
+  font-size: 1.02em;
+  letter-spacing: .12em;
+  color: var(--ink);
+  text-decoration: none;
+  border: 0;
+}
+
+.side-book:hover {
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+}
 
 .side-sub {
   display: block;
